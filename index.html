@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio · Programación III (CS2013) · Examen Final</title>
+<style>
+:root{
+  --bg:#0f1117; --bg2:#161a23; --panel:#1b2030; --panel2:#222838;
+  --ink:#e7ebf3; --ink-soft:#aeb6c7; --muted:#8089a0;
+  --line:#2a3142; --accent:#6ea8fe; --accent2:#9b8cff;
+  --green:#3fcf8e; --green-bg:#11261d; --red:#ff6b6b; --red-bg:#2a1518;
+  --amber:#ffcf6b; --amber-bg:#2a2412; --cyan:#5fd6e6;
+  --code-bg:#11141d; --code-ink:#d7def0;
+  --kw:#ff8aa6; --type:#79d3ff; --str:#9be38f; --num:#ffcf6b; --com:#6b7488; --pre:#c79bff; --fn:#ffd479;
+  --radius:14px; --sb:300px;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:17px}
+
+/* ---------- Layout ---------- */
+#layout{display:flex;min-height:100vh}
+#sidebar{width:var(--sb);flex:0 0 var(--sb);position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,#12151e,#0d0f16);border-right:1px solid var(--line);padding:0 0 40px}
+#main{flex:1;min-width:0;max-width:920px;margin:0 auto;padding:34px 46px 120px}
+@media(max-width:1000px){
+  #sidebar{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.6)}
+  #sidebar.open{transform:translateX(0)}
+  #main{padding:70px 20px 100px}
+  #menuBtn{display:flex !important}
+}
+
+/* ---------- Sidebar ---------- */
+.sb-head{padding:22px 22px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0d0f16;z-index:2}
+.sb-head .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sb-head h1{font-size:18px;margin:6px 0 2px;font-weight:700}
+.sb-head p{margin:0;font-size:12.5px;color:var(--muted)}
+#progressWrap{padding:12px 22px 4px}
+#progressBar{height:7px;background:#222838;border-radius:99px;overflow:hidden}
+#progressBar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+#progressTxt{font-size:11.5px;color:var(--muted);margin-top:5px}
+#nav{padding:8px 12px}
+#nav a{display:block;color:var(--ink-soft);text-decoration:none;border-radius:8px;padding:7px 12px;font-size:14px;transition:.15s}
+#nav a.h2{font-weight:600;color:var(--ink);margin-top:10px}
+#nav a.h3{padding-left:26px;font-size:13px;color:var(--muted)}
+#nav a:hover{background:var(--panel);color:var(--ink)}
+#nav a.active{background:linear-gradient(90deg,rgba(110,168,254,.18),transparent);color:var(--accent);box-shadow:inset 2px 0 0 var(--accent)}
+.sb-num{display:inline-block;min-width:20px;color:var(--accent2);font-variant-numeric:tabular-nums}
+
+#menuBtn{display:none;position:fixed;top:14px;left:14px;z-index:60;width:44px;height:44px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;font-size:20px}
+
+/* ---------- Typography ---------- */
+.chapter{scroll-margin-top:20px;margin-bottom:50px}
+.chapter>h2{font-size:30px;line-height:1.2;margin:8px 0 6px;padding-bottom:14px;border-bottom:2px solid var(--line);
+  background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:22px;margin:36px 0 10px;color:#fff;scroll-margin-top:20px}
+h4{font-size:18px;margin:24px 0 8px;color:var(--cyan)}
+p{margin:12px 0}
+ul,ol{margin:12px 0;padding-left:24px}
+li{margin:6px 0}
+b,strong{color:#fff}
+code.inl{font-family:var(--mono);background:#222838;color:#ffd9a8;padding:2px 6px;border-radius:6px;font-size:.86em;border:1px solid #2c3447}
+a.ext{color:var(--accent)}
+hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+.lead{font-size:18.5px;color:var(--ink-soft)}
+.kbd{font-family:var(--mono);background:#2a3142;border:1px solid #3a445c;border-radius:6px;padding:1px 7px;font-size:.82em}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);
+  border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+
+/* ---------- Callouts ---------- */
+.box{border-radius:var(--radius);padding:14px 18px 14px 16px;margin:18px 0;border:1px solid var(--line);background:var(--panel);position:relative}
+.box .bt{font-weight:700;font-size:13.5px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.box p:last-child{margin-bottom:0}
+.box.clave{background:linear-gradient(180deg,#15233a,#121a2b);border-color:#2d4a7a}
+.box.clave .bt{color:var(--accent)}
+.box.nota{background:#1a2030;border-color:#33405c}
+.box.nota .bt{color:var(--cyan)}
+.box.ojo{background:var(--amber-bg);border-color:#5a4a1e}
+.box.ojo .bt{color:var(--amber)}
+.box.def{background:#161d18;border-color:#2c4a36}
+.box.def .bt{color:var(--green)}
+.box.examen{background:linear-gradient(180deg,#241a2e,#1a1422);border-color:#5a3a7a}
+.box.examen .bt{color:var(--accent2)}
+
+/* ---------- Code ---------- */
+.code-block{margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid #232a3b;background:var(--code-bg)}
+.code-block figcaption{font-family:var(--mono);font-size:12px;color:#9fb0d0;background:#171c28;padding:8px 14px;border-bottom:1px solid #232a3b;display:flex;align-items:center;gap:8px}
+.code-block figcaption::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840;flex:0 0 auto;margin-right:10px}
+.code-block pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6;color:var(--code-ink);tab-size:2}
+.tok-kw{color:var(--kw)}.tok-type{color:var(--type)}.tok-str{color:var(--str)}
+.tok-num{color:var(--num)}.tok-com{color:var(--com);font-style:italic}.tok-pre{color:var(--pre)}.tok-fn{color:var(--fn)}
+
+/* ---------- Tables ---------- */
+.tw{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#202741;color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#191e2b}
+td code,th code{font-family:var(--mono);font-size:.86em;color:#ffd9a8}
+
+/* ---------- Details / solución ---------- */
+details.sol{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:#141925;overflow:hidden}
+details.sol>summary{cursor:pointer;padding:11px 16px;font-weight:600;color:var(--green);list-style:none;user-select:none;display:flex;align-items:center;gap:8px}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"►";font-size:11px;transition:.2s;color:var(--green)}
+details.sol[open]>summary::before{transform:rotate(90deg)}
+details.sol .sol-body{padding:2px 18px 16px;border-top:1px solid var(--line)}
+.ej{border-left:3px solid var(--accent2);padding:2px 0 2px 16px;margin:18px 0}
+.ej .ej-h{font-weight:700;color:var(--accent2);font-size:14px;margin-bottom:4px}
+
+/* ---------- Quiz ---------- */
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.quiz .q{font-weight:600;margin:0 0 10px}
+.quiz .q .qn{color:var(--accent2);margin-right:6px}
+.quiz ul.opts{list-style:none;padding:0;margin:0}
+.quiz ul.opts li{border:1px solid var(--line);border-radius:9px;padding:9px 13px;margin:7px 0;cursor:pointer;transition:.15s;background:#161b27}
+.quiz ul.opts li:hover{border-color:var(--accent);background:#1a2233}
+.quiz ul.opts li.correct{background:var(--green-bg);border-color:var(--green);color:#bff5da}
+.quiz ul.opts li.wrong{background:var(--red-bg);border-color:var(--red);color:#ffc9c9}
+.quiz ul.opts li.lock{cursor:default}
+.quiz ul.opts li .mk{float:right;font-weight:700}
+.quiz .explain{display:none;margin-top:12px;padding:11px 14px;border-radius:9px;background:#13202a;border:1px solid #2a4a52;font-size:14.5px;color:#cfe9f0}
+.quiz .explain.show{display:block}
+.quiz .explain b{color:var(--cyan)}
+
+/* ---------- Mini diagrams ---------- */
+.fig{margin:18px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.cap{font-size:13px;color:var(--muted);margin-top:6px}
+.pill{display:inline-block;background:#222a3d;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12.5px;color:var(--ink-soft);margin:2px}
+
+.toc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:20px 0}
+.toc-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);transition:.18s;display:block}
+.toc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.toc-card .n{font-size:12px;color:var(--accent2);font-weight:700}
+.toc-card .t{font-weight:600;margin:4px 0 2px}
+.toc-card .d{font-size:12.5px;color:var(--muted)}
+.backtop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0b1020;border:none;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:40}
+.backtop.show{display:flex}
+.readchk{display:flex;align-items:center;gap:9px;margin:24px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;background:#141925;font-size:14px;color:var(--ink-soft)}
+.readchk input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+</style>
+</head>
+<body>
+<button id="menuBtn" aria-label="Menú">☰</button>
+<div id="layout">
+  <aside id="sidebar">
+    <div class="sb-head">
+      <div class="tag">CS2013 · Programación III</div>
+      <h1>Guía de Examen Final</h1>
+      <p>De cero: POO + estructuras + algoritmos en C++</p>
+    </div>
+    <div id="progressWrap">
+      <div id="progressBar"><span></span></div>
+      <div id="progressTxt">0% leído</div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="main">
+<!-- ====================== PORTADA ====================== -->
+<section class="chapter" id="inicio">
+  <h2 data-num="" data-short="Portada e índice">Guía completa para el Examen Final</h2>
+  <p class="lead">Esta guía está escrita para alguien que parte de <b>cero</b>. No se asume que sepas Programación Orientada a Objetos (POO) ni C++. Cada concepto se explica desde su origen, con el código exacto de tus diapositivas explicado <b>línea por línea</b>, ejercicios resueltos y autoevaluaciones.</p>
+
+  <div class="box clave">
+    <div class="bt">🎯 Qué entra en tu examen (CS2013 · Programación III)</div>
+    <p>Tu material cubre seis grandes bloques. Antes de ellos hay un capítulo 0 de POO que es el cimiento de todo lo demás (sin él, el código de los demás temas no se entiende):</p>
+  </div>
+
+  <div class="toc-cards">
+    <a class="toc-card" href="#poo"><div class="n">CAP. 0</div><div class="t">Fundamentos de POO en C++</div><div class="d">Clases, objetos, punteros, memoria, herencia, polimorfismo, templates.</div></a>
+    <a class="toc-card" href="#patrones-intro"><div class="n">CAP. 1</div><div class="t">Patrones de Diseño · Intro</div><div class="d">Qué son, elementos, categorías, <code class="inl">static</code>.</div></a>
+    <a class="toc-card" href="#creacion"><div class="n">CAP. 2</div><div class="t">Patrones de Creación</div><div class="d">Singleton, Abstract Factory, Builder.</div></a>
+    <a class="toc-card" href="#estructura"><div class="n">CAP. 3</div><div class="t">Patrones de Estructura</div><div class="d">Composite, Adapter, Decorator, Proxy.</div></a>
+    <a class="toc-card" href="#comportamiento"><div class="n">CAP. 4</div><div class="t">Patrones de Comportamiento</div><div class="d">Iterator, Memento, Observer.</div></a>
+    <a class="toc-card" href="#pilas"><div class="n">CAP. 5</div><div class="t">Pilas y Colas</div><div class="d">LIFO, FIFO, versión estática y dinámica con nodos.</div></a>
+    <a class="toc-card" href="#bst"><div class="n">CAP. 6</div><div class="t">Árboles Binarios de Búsqueda</div><div class="d">Inserción, búsqueda, recorridos, altura, tamaño.</div></a>
+    <a class="toc-card" href="#dfsbfs"><div class="n">CAP. 7</div><div class="t">DFS y BFS</div><div class="d">Grafos, recorridos, correctitud, complejidad.</div></a>
+    <a class="toc-card" href="#dijkstra"><div class="n">CAP. 8</div><div class="t">Dijkstra y Kruskal</div><div class="d">Camino más corto y árbol de expansión mínima.</div></a>
+    <a class="toc-card" href="#examen"><div class="n">EXTRA</div><div class="t">Simulacro de examen</div><div class="d">Preguntas tipo examen con solución comentada.</div></a>
+  </div>
+
+  <h3 id="comousar" data-short="Cómo usar esta guía">Cómo usar esta guía</h3>
+  <ul>
+    <li><b>Ve en orden.</b> Cada capítulo usa ideas del anterior. El cap. 0 es obligatorio si POO te suena nuevo.</li>
+    <li><b>El código es interactivo de leer:</b> está coloreado como en un editor. No necesitas internet, todo funciona sin conexión.</li>
+    <li><b>Ejercicios resueltos:</b> intenta resolverlos tapando la respuesta; luego pulsa <span class="kbd">► Mostrar solución</span>.</li>
+    <li><b>Autoevaluaciones:</b> haz clic en la opción que creas correcta y la guía te dirá si acertaste, con explicación.</li>
+    <li><b>Barra de progreso:</b> marca cada capítulo como leído (casilla al final) y el menú lateral lleva la cuenta.</li>
+  </ul>
+
+  <div class="box nota">
+    <div class="bt">ℹ️ Convención de colores del código</div>
+    <p><span style="color:var(--kw)">rosa</span> = palabras clave (<code class="inl">class</code>, <code class="inl">return</code>…) · <span style="color:var(--type)">celeste</span> = tipos (<code class="inl">string</code>, <code class="inl">vector</code>…) · <span style="color:var(--str)">verde</span> = texto/strings · <span style="color:var(--num)">amarillo</span> = números · <span style="color:var(--com)">gris cursiva</span> = comentarios · <span style="color:var(--pre)">morado</span> = <code class="inl">#include</code>.</p>
+  </div>
+</section>
+<!-- ====================== CAP 0 · POO ====================== -->
+<section class="chapter" id="poo">
+  <h2 data-num="0" data-short="Fundamentos de POO">Capítulo 0 · Fundamentos de POO en C++</h2>
+  <p class="lead">Todo el examen está escrito en C++ usando Programación Orientada a Objetos. Si dominas este capítulo, el resto es "aplicar lo mismo". Léelo con calma; es el más largo a propósito.</p>
+
+  <h3 id="poo-que" data-short="¿Qué es POO?">0.1 ¿Qué es la Programación Orientada a Objetos?</h3>
+  <p>Programar "orientado a objetos" significa organizar el programa en torno a <b>objetos</b>: piezas que <b>guardan datos</b> y <b>saben hacer cosas con esos datos</b>, todo junto. Es lo contrario a tener datos sueltos por un lado y funciones por otro.</p>
+  <p>La idea central es la <b>clase</b>. Una clase es un <b>molde</b> (una plantilla) que describe cómo serán los objetos de un cierto tipo. El <b>objeto</b> es lo que sale del molde.</p>
+  <div class="box def">
+    <div class="bt">📐 Definición · Clase vs. Objeto</div>
+    <p><b>Clase</b> = el plano de una casa. Define qué tendrá (habitaciones, puertas) pero no es una casa. <br><b>Objeto</b> = la casa ya construida a partir del plano. De un mismo plano puedes construir muchas casas (objetos), cada una con su propio estado.</p>
+  </div>
+  <p>Una clase tiene dos tipos de miembros:</p>
+  <ul>
+    <li><b>Atributos</b> (o "campos"/"propiedades"): los <b>datos</b> que guarda cada objeto. Ej: el <code class="inl">nombre</code> de una persona.</li>
+    <li><b>Métodos</b>: las <b>funciones</b> que el objeto sabe ejecutar. Ej: <code class="inl">saludar()</code>.</li>
+  </ul>
+
+  <script type="text/x-cpp" data-title="Tu primera clase">
+#include <iostream>
+using namespace std;
+
+class Persona {          // 'class' declara una clase llamada Persona
+public:                  // lo que viene es accesible desde fuera (ver 0.3)
+    string nombre;       // ATRIBUTO: un dato que guarda cada Persona
+    int edad;            // ATRIBUTO
+
+    void saludar() {     // MÉTODO: algo que la Persona sabe hacer
+        cout << "Hola, soy " << nombre << " y tengo " << edad << " anios" << endl;
+    }
+};
+
+int main() {
+    Persona p;           // creamos un OBJETO 'p' de tipo Persona (sale del molde)
+    p.nombre = "Aaron";  // accedemos a sus atributos con el punto '.'
+    p.edad = 21;
+    p.saludar();         // llamamos a su método -> "Hola, soy Aaron y tengo 21 anios"
+    return 0;
+}
+  </script>
+  <div class="box clave">
+    <div class="bt">🔑 Lo esencial</div>
+    <p>El <b>punto</b> (<code class="inl">.</code>) es el operador para acceder a atributos y métodos de un objeto: <code class="inl">objeto.atributo</code> y <code class="inl">objeto.metodo()</code>. Cada objeto tiene su <b>propia copia</b> de los atributos: si creas dos personas, cambiar el nombre de una no afecta a la otra.</p>
+  </div>
+
+  <h3 id="poo-acceso" data-short="Encapsulamiento (public/private)">0.2 Encapsulamiento: <code class="inl">public</code>, <code class="inl">private</code>, <code class="inl">protected</code></h3>
+  <p>El <b>encapsulamiento</b> consiste en <b>esconder</b> los datos internos de una clase y controlar quién puede tocarlos. Para eso existen los <b>modificadores de acceso</b>:</p>
+  <div class="tw"><table>
+    <tr><th>Modificador</th><th>¿Quién puede acceder?</th><th>Uso típico</th></tr>
+    <tr><td><code>public</code></td><td>Cualquiera, desde fuera de la clase.</td><td>La "interfaz": métodos que el usuario debe usar.</td></tr>
+    <tr><td><code>private</code></td><td>Solo el código <b>dentro</b> de la propia clase.</td><td>Atributos internos que no quieres que se modifiquen desde fuera.</td></tr>
+    <tr><td><code>protected</code></td><td>La propia clase <b>y sus clases hijas</b> (herencia).</td><td>Datos que las subclases necesitan, pero el exterior no.</td></tr>
+  </table></div>
+  <div class="box ojo">
+    <div class="bt">👁️ Detalle que cae en examen</div>
+    <p>En una <code class="inl">class</code>, si no escribes nada, los miembros son <b>private por defecto</b>. En una <code class="inl">struct</code>, son <b>public por defecto</b>. Esa es prácticamente la única diferencia entre <code class="inl">class</code> y <code class="inl">struct</code> en C++.</p>
+  </div>
+
+  <h3 id="poo-ctor" data-short="Constructor y destructor">0.3 Constructor y Destructor</h3>
+  <p>El <b>constructor</b> es un método especial que se ejecuta <b>automáticamente al crear</b> el objeto. Sirve para dejar el objeto en un estado válido (inicializar sus atributos). Se llama <b>igual que la clase</b> y <b>no tiene tipo de retorno</b>.</p>
+  <script type="text/x-cpp" data-title="Constructor con lista de inicialización">
+class Nodo {
+public:
+    int valor;
+    Nodo* next;
+
+    // Constructor: mismo nombre que la clase, sin tipo de retorno
+    Nodo(int valor, Nodo* next) : valor(valor), next(next) {}
+    //   ^parámetros            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    //                          LISTA DE INICIALIZACIÓN: asigna
+    //                          atributo(parámetro) antes de entrar al cuerpo {}
+};
+
+int main() {
+    Nodo* n = new Nodo(3, nullptr); // se ejecuta el constructor con valor=3, next=nullptr
+}
+  </script>
+  <p>Esa sintaxis <code class="inl">: valor(valor), next(next)</code> se llama <b>lista de inicialización</b> y la verás constantemente en tus diapositivas. Es equivalente (pero más eficiente) a asignar dentro del cuerpo: <code class="inl">{ this->valor = valor; this->next = next; }</code>.</p>
+  <p>El <b>destructor</b> se ejecuta automáticamente cuando el objeto se destruye (sale de ámbito o haces <code class="inl">delete</code>). Se escribe con una virgulilla <code class="inl">~</code> delante del nombre. Su trabajo típico: <b>liberar memoria</b> que el objeto haya reservado.</p>
+  <script type="text/x-cpp" data-title="Destructor">
+class Pila {
+public:
+    ~Pila() {          // el '~' lo marca como destructor
+        while(!empty())
+            pop();     // libera todos los nodos antes de morir
+    }
+};
+  </script>
+
+  <h3 id="poo-this" data-short="La palabra this">0.4 La palabra clave <code class="inl">this</code></h3>
+  <p><code class="inl">this</code> es un <b>puntero al propio objeto</b> sobre el que se está ejecutando el método. Sirve para dos cosas: (1) desambiguar cuando un parámetro se llama igual que un atributo, y (2) <b>devolver el propio objeto</b> para encadenar llamadas (lo verás en el patrón Builder).</p>
+  <script type="text/x-cpp" data-title="Uso de this">
+class Caja {
+    int dato;
+public:
+    void setDato(int dato) {
+        this->dato = dato;   // this->dato = atributo;  dato = parámetro
+    }
+    Caja& configurar(int d) {
+        this->dato = d;
+        return *this;        // devuelve el propio objeto -> permite encadenar
+    }
+};
+  </script>
+
+  <h3 id="poo-punteros" data-short="Punteros y memoria">0.5 Punteros y memoria dinámica (clave para todo el curso)</h3>
+  <p>Esto es lo que más cuesta y lo que <b>más se usa</b> en pilas, colas, árboles y grafos. Vamos despacio.</p>
+  <p>La memoria del programa es como una calle con casas numeradas. Cada variable vive en una "casa" con una <b>dirección</b>. Un <b>puntero</b> es una variable que, en lugar de guardar un valor, guarda la <b>dirección</b> de otra variable (apunta hacia ella).</p>
+  <div class="tw"><table>
+    <tr><th>Símbolo</th><th>Significado</th><th>Ejemplo</th></tr>
+    <tr><td><code>T* p</code></td><td>Declara <code>p</code> como puntero a un <code>T</code>.</td><td><code>int* p;</code></td></tr>
+    <tr><td><code>&amp;x</code></td><td>"Dirección de" x (operador <i>address-of</i>).</td><td><code>p = &amp;x;</code></td></tr>
+    <tr><td><code>*p</code></td><td>"Lo que hay en" esa dirección (desreferenciar).</td><td><code>*p = 7;</code></td></tr>
+    <tr><td><code>p-&gt;m</code></td><td>Accede al miembro <code>m</code> del objeto apuntado. Atajo de <code>(*p).m</code>.</td><td><code>nodo-&gt;valor</code></td></tr>
+    <tr><td><code>nullptr</code></td><td>Puntero "a nada". Significa que no apunta a ningún objeto.</td><td><code>Nodo* n = nullptr;</code></td></tr>
+  </table></div>
+  <div class="box clave">
+    <div class="bt">🔑 Regla de oro de la flecha</div>
+    <p>Si tienes un <b>objeto</b>, usas el punto: <code class="inl">obj.metodo()</code>. Si tienes un <b>puntero a un objeto</b>, usas la flecha: <code class="inl">ptr-&gt;metodo()</code>. La flecha = "ve a la dirección y accede al miembro".</p>
+  </div>
+  <h4>Memoria estática (stack) vs. dinámica (heap)</h4>
+  <p>Las variables normales viven en el <b>stack</b>: se crean y destruyen solas según el bloque <code class="inl">{ }</code> donde están. Pero a veces necesitas crear objetos cuya vida <b>no dependa del bloque</b> (por ejemplo, los nodos de una lista que deben seguir existiendo después de que la función termine). Para eso usas memoria <b>dinámica</b> (el <b>heap</b>) con <code class="inl">new</code>, y la liberas tú mismo con <code class="inl">delete</code>.</p>
+  <script type="text/x-cpp" data-title="new y delete">
+int* p = new int(5);   // reserva un entero en el heap, lo inicializa en 5; p apunta a él
+cout << *p;            // imprime 5 (el valor en esa dirección)
+delete p;              // LIBERA esa memoria. Olvidarlo = "fuga de memoria"
+
+Nodo* n = new Nodo(3, nullptr);  // así se crean nodos en listas/árboles
+delete n;                        // así se liberan
+  </script>
+  <div class="box ojo">
+    <div class="bt">👁️ Por qué importa</div>
+    <p>Todo lo enlazado (pila dinámica, cola, BST) crea nodos con <code class="inl">new</code> y los libera con <code class="inl">delete</code>. Por cada <code class="inl">new</code> debe haber, tarde o temprano, un <code class="inl">delete</code>. Por eso esas estructuras tienen <b>destructor</b>: para liberar todo automáticamente.</p>
+  </div>
+
+  <h3 id="poo-static" data-short="static">0.6 El modificador <code class="inl">static</code></h3>
+  <p>Esto aparece literal en tu diapositiva de Patrones (lo necesita el Singleton). Un miembro <code class="inl">static</code> <b>pertenece a la clase, no a cada objeto</b>: hay <b>una sola copia compartida</b> por todas las instancias, y existe aunque no hayas creado ningún objeto.</p>
+  <script type="text/x-cpp" data-title="static: un dato común a todas las instancias">
+class Foo {
+public:
+    static int x;   // UNA sola 'x' compartida por TODAS las instancias de Foo
+};
+
+int Foo::x = 3;     // los atributos static se definen/inicializan FUERA de la clase
+
+int main() {
+    Foo obj1;
+    cout << obj1.x << endl;  // 3
+    Foo obj2;
+    cout << obj2.x << endl;  // 3 (es la MISMA x)
+    cout << Foo::x << endl;  // 3 -> se puede acceder SIN tener instancia, con Clase::x
+}
+  </script>
+  <div class="box ojo">
+    <div class="bt">👁️ Regla del método estático</div>
+    <p>Un <b>método</b> <code class="inl">static</code> solo puede usar <b>miembros estáticos</b> de su clase, porque no está asociado a ningún objeto concreto (no tiene <code class="inl">this</code>). Intentar tocar un atributo NO estático desde un método estático es <b>error de compilación</b>.</p>
+  </div>
+  <script type="text/x-cpp" data-title="Método estático: qué puede y qué no">
+class Foo {
+public:
+    static int x;
+    int y;                 // NO estático
+    static void f1() {
+        x = 2;             // OK: x es estático
+        y = 3;             // ERROR: y NO es estático, f1 no tiene 'this'
+    }
+    void f2() {
+        x = 2;             // OK
+        y = 3;             // OK: f2 sí está asociado a un objeto
+    }
+};
+  </script>
+
+  <h3 id="poo-herencia" data-short="Herencia">0.7 Herencia</h3>
+  <p>La <b>herencia</b> permite crear una clase nueva (<b>derivada</b> o "hija") a partir de otra (<b>base</b> o "padre"), <b>reutilizando</b> sus atributos y métodos y añadiendo o cambiando lo que haga falta. Se lee "<b>es un</b>": un <code class="inl">WindowsButton</code> <i>es un</i> <code class="inl">Button</code>.</p>
+  <script type="text/x-cpp" data-title="Herencia con ': public'">
+class Animal {              // clase BASE
+public:
+    void respirar() { cout << "respirando..." << endl; }
+};
+
+class Perro : public Animal {   // Perro HEREDA de Animal (public)
+public:
+    void ladrar() { cout << "Guau" << endl; }
+};
+
+int main() {
+    Perro d;
+    d.respirar();  // heredado de Animal
+    d.ladrar();    // propio de Perro
+}
+  </script>
+  <p>La sintaxis <code class="inl">class Hija : public Base</code> significa "Hija hereda públicamente de Base". En tus diapositivas verás esto todo el tiempo, por ejemplo <code class="inl">class WindowsButton : public Button</code>.</p>
+
+  <h3 id="poo-polimorfismo" data-short="Polimorfismo, virtual, abstracto">0.8 Polimorfismo, <code class="inl">virtual</code> y clases abstractas</h3>
+  <p>El <b>polimorfismo</b> ("muchas formas") permite que un <b>mismo</b> puntero de tipo base se comporte distinto según el objeto real que apunte. Es el corazón de casi todos los patrones de diseño.</p>
+  <p>Para que funcione, el método de la base debe marcarse <code class="inl">virtual</code>. Entonces, al llamar a través de un puntero base, C++ ejecuta la versión de la clase <b>real</b> del objeto. La clase hija reescribe el método marcándolo con <code class="inl">override</code>.</p>
+  <script type="text/x-cpp" data-title="Polimorfismo con virtual / override">
+class Figura {
+public:
+    virtual void dibujar() {       // 'virtual' habilita el polimorfismo
+        cout << "figura generica" << endl;
+    }
+};
+class Circulo : public Figura {
+public:
+    void dibujar() override {      // 'override' = reescribo el método del padre
+        cout << "dibujando circulo" << endl;
+    }
+};
+
+int main() {
+    Figura* f = new Circulo();     // puntero de tipo BASE, objeto real Circulo
+    f->dibujar();                  // imprime "dibujando circulo" (¡versión del hijo!)
+    delete f;
+}
+  </script>
+  <h4>Funciones virtuales puras, clases abstractas e "interfaces"</h4>
+  <p>Si escribes <code class="inl">= 0</code> al final de un método virtual, lo conviertes en <b>función virtual pura</b>: no tiene cuerpo, solo obliga a que las hijas lo implementen. Una clase con al menos una función virtual pura es <b>abstracta</b>: <b>no se puede instanciar</b>, solo sirve como contrato. Cuando una clase es <b>toda</b> funciones virtuales puras, se la llama <b>interfaz</b>.</p>
+  <script type="text/x-cpp" data-title="Clase abstracta / interfaz">
+class Button {                       // INTERFAZ (clase abstracta)
+public:
+    virtual void operation() = 0;    // '= 0' -> función virtual PURA, sin cuerpo
+    virtual ~Button() = default;     // destructor virtual (buena práctica)
+};
+
+class WindowsButton : public Button {
+public:
+    void operation() override {      // OBLIGATORIO implementarla
+        cout << "Presionando boton en Windows" << endl;
+    }
+};
+
+int main() {
+    // Button b;          // ERROR: no se puede instanciar una clase abstracta
+    Button* b = new WindowsButton();  // OK: puntero base -> objeto concreto
+    b->operation();
+    delete b;
+}
+  </script>
+  <div class="box clave">
+    <div class="bt">🔑 Por qué esto es el 80% de los patrones</div>
+    <p>"Programa contra interfaces, no contra implementaciones". Defines una interfaz abstracta (<code class="inl">Button</code>, <code class="inl">Componente</code>, <code class="inl">Observador</code>…) y trabajas con <b>punteros a la base</b>. Así puedes cambiar el objeto concreto sin tocar el resto del código. Eso es exactamente lo que hacen Abstract Factory, Composite, Decorator, Proxy, Observer, etc.</p>
+  </div>
+
+  <h3 id="poo-templates" data-short="Templates (genéricos)">0.9 Templates: clases y funciones genéricas</h3>
+  <p>Un <b>template</b> ("plantilla") permite escribir una clase o función que funcione con <b>cualquier tipo</b> sin reescribirla. En lugar de hacer una <code class="inl">PilaDeInt</code> y otra <code class="inl">PilaDeString</code>, haces una <code class="inl">Pila&lt;T&gt;</code> donde <code class="inl">T</code> es un "tipo a rellenar".</p>
+  <script type="text/x-cpp" data-title="Clase plantilla">
+template<typename T>          // T es un tipo genérico (un "comodín")
+class Caja {
+private:
+    T contenido;              // el atributo es del tipo que decida el usuario
+public:
+    void guardar(T x) { contenido = x; }
+    T obtener() { return contenido; }
+};
+
+int main() {
+    Caja<int> c1;      c1.guardar(5);          // T = int
+    Caja<string> c2;   c2.guardar("hola");     // T = string
+}
+  </script>
+  <p>Cuando definas un método <b>fuera</b> de la clase plantilla, repites <code class="inl">template&lt;typename T&gt;</code> y usas <code class="inl">NombreClase&lt;T&gt;::metodo</code>. Lo verás así en Pilas y Colas:</p>
+  <script type="text/x-cpp" data-title="Método de una clase plantilla, definido fuera">
+template<typename T>
+class Pila {
+public:
+    void push(T);     // solo declaración aquí dentro
+};
+
+template<typename T>            // se repite la plantilla
+void Pila<T>::push(T element) { // Pila<T>::  -> "este push pertenece a Pila<T>"
+    // ...
+}
+  </script>
+
+  <h3 id="poo-smart" data-short="Punteros inteligentes y STL">0.10 Punteros inteligentes y contenedores de la STL</h3>
+  <p>Tu diapositiva de Composite usa <code class="inl">shared_ptr</code> y <code class="inl">make_shared</code>. Un <b>puntero inteligente</b> (smart pointer) es un puntero que <b>se libera solo</b>: no necesitas <code class="inl">delete</code>. El <code class="inl">shared_ptr&lt;T&gt;</code> permite varias copias apuntando al mismo objeto, y este se borra cuando ya nadie lo usa. <code class="inl">make_shared&lt;T&gt;(args)</code> crea el objeto y te devuelve un <code class="inl">shared_ptr&lt;T&gt;</code>.</p>
+  <script type="text/x-cpp" data-title="shared_ptr / make_shared">
+shared_ptr<Elemento> a = make_shared<Elemento>("Archivo A"); // crea y gestiona solo
+auto b = make_shared<Elemento>("Archivo B");                 // 'auto' deduce el tipo
+// no hace falta delete: se libera automáticamente al salir de ámbito
+  </script>
+  <p>La <b>STL</b> (Standard Template Library) trae estructuras ya hechas. Estas son las que aparecen en tu examen; conviene reconocerlas:</p>
+  <div class="tw"><table>
+    <tr><th>Contenedor</th><th>Qué es</th><th>Operaciones que verás</th></tr>
+    <tr><td><code>vector&lt;T&gt;</code></td><td>Arreglo dinámico (crece solo).</td><td><code>push_back</code>, <code>size</code>, <code>[i]</code></td></tr>
+    <tr><td><code>stack&lt;T&gt;</code></td><td>Pila lista para usar (LIFO).</td><td><code>push</code>, <code>pop</code>, <code>top</code>, <code>empty</code></td></tr>
+    <tr><td><code>queue&lt;T&gt;</code></td><td>Cola lista para usar (FIFO).</td><td><code>push</code>, <code>pop</code>, <code>front</code></td></tr>
+    <tr><td><code>unordered_map&lt;K,V&gt;</code></td><td>Diccionario clave→valor (tabla hash).</td><td><code>mapa[clave]</code></td></tr>
+    <tr><td><code>unordered_set&lt;T&gt;</code></td><td>Conjunto de elementos únicos.</td><td><code>insert</code>, <code>find</code></td></tr>
+    <tr><td><code>priority_queue&lt;T&gt;</code></td><td>Cola de prioridad (saca el mayor primero).</td><td><code>push</code>, <code>top</code>, <code>pop</code></td></tr>
+    <tr><td><code>pair&lt;A,B&gt;</code></td><td>Par de dos valores juntos.</td><td><code>.first</code>, <code>.second</code></td></tr>
+  </table></div>
+  <div class="box nota">
+    <div class="bt">ℹ️ <code class="inl">friend</code> (aparece en Builder)</div>
+    <p><code class="inl">friend class Builder;</code> dentro de <code class="inl">Email</code> significa: "le doy permiso a la clase Builder para tocar mis atributos privados". Es una excepción puntual al encapsulamiento.</p>
+  </div>
+
+  <h3 id="poo-recursion" data-short="Recursión">0.11 Recursión (la necesitarás en árboles y grafos)</h3>
+  <p>Una función <b>recursiva</b> es una función que se <b>llama a sí misma</b> con un problema más pequeño, hasta llegar a un <b>caso base</b> que se resuelve sin recursión. Los árboles se procesan casi siempre así: "haz algo en la raíz y luego repite lo mismo en el subárbol izquierdo y en el derecho".</p>
+  <script type="text/x-cpp" data-title="Recursión: tamaño de un árbol">
+int sizeAux(Nodo* nodo) {
+    if (nodo == nullptr)              // CASO BASE: un árbol vacío tiene 0 nodos
+        return 0;
+    // CASO RECURSIVO: 1 (este nodo) + tamaño de la izquierda + de la derecha
+    return 1 + sizeAux(nodo->left) + sizeAux(nodo->right);
+}
+  </script>
+  <div class="box clave">
+    <div class="bt">🔑 Toda recursión necesita</div>
+    <p>(1) un <b>caso base</b> que la detenga (si falta, bucle infinito) y (2) que cada llamada se acerque al caso base. En árboles el caso base casi siempre es <code class="inl">if (nodo == nullptr) return ...;</code></p>
+  </div>
+
+  <h3 id="poo-quiz" data-short="Autoevaluación POO">0.12 Autoevaluación · POO</h3>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> ¿Cuál es la diferencia entre una clase y un objeto?</p>
+    <ul class="opts">
+      <li data-correct="false">Son sinónimos exactos.</li>
+      <li data-correct="true">La clase es el molde/plantilla; el objeto es una instancia concreta creada a partir de ella.</li>
+      <li data-correct="false">El objeto es el molde y la clase es la instancia.</li>
+      <li data-correct="false">La clase guarda datos y el objeto guarda funciones.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> la clase define la estructura; el objeto es lo construido. De una clase salen muchos objetos, cada uno con su propio estado.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> Tienes <code class="inl">Nodo* n</code>. ¿Cómo accedes a su atributo <code class="inl">valor</code>?</p>
+    <ul class="opts">
+      <li data-correct="false"><code class="inl">n.valor</code></li>
+      <li data-correct="true"><code class="inl">n-&gt;valor</code></li>
+      <li data-correct="false"><code class="inl">*n.valor</code></li>
+      <li data-correct="false"><code class="inl">valor(n)</code></li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> con un <b>puntero</b> se usa la flecha <code class="inl">-&gt;</code>. El punto <code class="inl">.</code> es solo para objetos directos. <code class="inl">n-&gt;valor</code> equivale a <code class="inl">(*n).valor</code>.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> ¿Qué hace que un método sea <b>virtual puro</b> y qué implica para su clase?</p>
+    <ul class="opts">
+      <li data-correct="false">Llevar la palabra <code class="inl">static</code>; hace la clase estática.</li>
+      <li data-correct="true">Terminar en <code class="inl">= 0</code>; convierte la clase en abstracta (no instanciable) y obliga a las hijas a implementarlo.</li>
+      <li data-correct="false">Llevar <code class="inl">friend</code>; permite acceso privado.</li>
+      <li data-correct="false">No tener parámetros; la hace genérica.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> <code class="inl">virtual void f() = 0;</code> es virtual pura. Una clase con alguna virtual pura es abstracta: no puedes hacer <code class="inl">ClaseAbstracta obj;</code>, solo usarla mediante punteros a las hijas.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">P4.</span> Un método <code class="inl">static</code> intenta modificar un atributo NO estático de su clase. ¿Qué pasa?</p>
+    <ul class="opts">
+      <li data-correct="true">Error de compilación: el método estático no tiene <code class="inl">this</code> y no puede acceder a miembros de instancia.</li>
+      <li data-correct="false">Funciona normalmente.</li>
+      <li data-correct="false">Compila pero modifica todas las instancias a la vez.</li>
+      <li data-correct="false">Compila solo si el atributo es <code class="inl">public</code>.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> un método estático pertenece a la clase, no a un objeto. Sin objeto no hay atributo de instancia que tocar → error.</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="poo"> <span>He leído y entiendo el capítulo 0 (POO).</span></div>
+</section>
+<!-- ====================== CAP 1 · PATRONES INTRO ====================== -->
+<section class="chapter" id="patrones-intro">
+  <h2 data-num="1" data-short="Patrones · Introducción">Capítulo 1 · Patrones de Diseño · Introducción</h2>
+  <p class="lead">Un <b>patrón de diseño</b> es una <b>solución probada y reutilizable</b> a un problema común del diseño de software. No es código listo para copiar, sino una <b>guía</b> de cómo organizar tus clases para que el diseño sea flexible, mantenible y reutilizable.</p>
+
+  <h3 id="pat-porque" data-short="¿Por qué patrones?">1.1 ¿Qué problemas resuelven?</h3>
+  <p>Tu material parte de dos retos del diseño de software:</p>
+  <ul>
+    <li><b>Diseño flexible y extensible:</b> el software debe poder adaptarse a cambios futuros y permitir añadir funcionalidades sin romper lo existente. La falta de flexibilidad lleva a un diseño rígido y difícil de modificar.</li>
+    <li><b>Reutilización de código:</b> hay que identificar y encapsular componentes reutilizables. La falta de reutilización lleva a duplicación, acoplamiento excesivo y dificultad de mantenimiento.</li>
+  </ul>
+  <p>Los patrones ayudan porque <b>separan responsabilidades</b> y encapsulan soluciones probadas, evitando "reinventar la rueda".</p>
+
+  <h3 id="pat-elementos" data-short="Elementos de un patrón">1.2 Los 4 elementos de un patrón</h3>
+  <p>Todo patrón se describe con cuatro elementos. Es muy típico que el examen pida identificarlos o definirlos:</p>
+  <div class="tw"><table>
+    <tr><th>Elemento</th><th>Qué es</th></tr>
+    <tr><td><b>Nombre</b></td><td>Etiqueta que identifica el patrón y da un lenguaje común (ej. "Singleton", "Observer").</td></tr>
+    <tr><td><b>Descripción del problema</b></td><td>El escenario/contexto donde se aplica, con sus requisitos y restricciones.</td></tr>
+    <tr><td><b>Solución propuesta</b></td><td>La estructura de clases e interacciones que resuelven el problema.</td></tr>
+    <tr><td><b>Ejemplos y aplicaciones</b></td><td>Casos reales donde se usó con éxito.</td></tr>
+  </table></div>
+
+  <h3 id="pat-categorias" data-short="Las 3 categorías">1.3 Las 3 categorías de patrones</h3>
+  <p>Esta clasificación es <b>candidata segura de pregunta</b>. Memoriza qué patrón va en cada categoría:</p>
+  <div class="tw"><table>
+    <tr><th>Categoría</th><th>Se centran en…</th><th>Patrones de tu curso</th></tr>
+    <tr><td><b>Creación</b></td><td>Cómo <b>crear objetos</b> de forma eficiente y flexible.</td><td>Singleton, Abstract Factory, Builder, (Factory Method)</td></tr>
+    <tr><td><b>Estructura</b></td><td>Cómo <b>organizar/componer</b> clases y objetos en estructuras mayores.</td><td>Composite, Adapter, Decorator, Proxy</td></tr>
+    <tr><td><b>Comportamiento</b></td><td>Cómo <b>interactúan</b> y reparten responsabilidades los objetos.</td><td>Iterator, Memento, Observer, (Strategy, Template Method)</td></tr>
+  </table></div>
+  <div class="box examen">
+    <div class="bt">📝 Truco para memorizar las categorías</div>
+    <p><b>CREA-</b>ción → cómo nacen los objetos. <b>ESTRUCTURA</b> → cómo se arman/conectan (Composite, Adapter, Decorator, Proxy: "CADP"). <b>COMPORTA</b>miento → cómo se comunican (Iterator, Memento, Observer).</p>
+  </div>
+
+  <h3 id="pat-static" data-short="Preliminar: static">1.4 Preliminar necesario: <code class="inl">static</code></h3>
+  <p>El patrón Singleton necesita <code class="inl">static</code>. Si no lo tienes claro, repasa la <a class="ext" href="#poo-static">sección 0.6</a>. Resumen: un miembro estático es <b>único y compartido</b> por toda la clase, accesible como <code class="inl">Clase::miembro</code> sin necesidad de crear un objeto.</p>
+
+  <div class="readchk"><input type="checkbox" data-k="pat-intro"> <span>He leído la introducción a patrones.</span></div>
+</section>
+
+<!-- ====================== CAP 2 · CREACIÓN ====================== -->
+<section class="chapter" id="creacion">
+  <h2 data-num="2" data-short="Patrones de Creación">Capítulo 2 · Patrones de Creación</h2>
+  <p class="lead">Se centran en <b>cómo crear objetos</b>. Tres en tu examen: Singleton, Abstract Factory y Builder.</p>
+
+  <!-- SINGLETON -->
+  <h3 id="singleton" data-short="Singleton">2.1 Singleton</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Garantiza que exista <b>una única instancia</b> de una clase en todo el programa, y da un punto de acceso global a ella.</p></div>
+  <p><b>Problema que resuelve:</b> evitar tener múltiples instancias de una clase que deben compartir un estado común.<br>
+  <b>Aplicaciones reales:</b> controladores de base de datos, registros (logs), gestores de configuración.</p>
+  <p><b>Guía de implementación (los 3 pasos clave):</b></p>
+  <ol>
+    <li><b>Privatizar el constructor</b> → así nadie puede crear instancias desde fuera con <code class="inl">new</code>.</li>
+    <li>Definir una <b>variable estática privada</b> que contenga la única instancia.</li>
+    <li>Proporcionar un <b>método público estático</b> (<code class="inl">getInstance</code>) para acceder a esa instancia única.</li>
+  </ol>
+  <script type="text/x-cpp" data-title="Singleton.cpp — la clase">
+class Singleton {
+private:
+    static Singleton* instance;   // (2) puntero estático a la única instancia
+    Singleton() {}                // (1) constructor PRIVADO -> no se crea desde fuera
+
+public:
+    // (3) método estático para acceder a la instancia única
+    static Singleton* getInstance() {
+        if (instance == nullptr) {        // si aún no existe...
+            instance = new Singleton();   // ...créala UNA sola vez
+        }
+        return instance;                  // siempre devuelve la misma
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Singleton.cpp — definición e uso">
+Singleton* Singleton::instance = nullptr;   // inicialización del atributo estático
+
+int main() {
+    Singleton* a = Singleton::getInstance(); // crea la instancia (primera vez)
+    Singleton* b = Singleton::getInstance(); // devuelve la MISMA
+    // 'a' y 'b' apuntan exactamente al mismo objeto
+    return 0;
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 La idea en una imagen</div><p>La primera llamada a <code class="inl">getInstance()</code> hace el <code class="inl">new</code>; todas las siguientes solo devuelven el puntero ya guardado. Por eso siempre obtienes el mismo objeto.</p></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 2.1</div>
+  <p>¿Por qué el constructor debe ser <code class="inl">private</code> y la variable <code class="inl">instance</code> debe ser <code class="inl">static</code>?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>El constructor <b>privado</b> impide que el código externo escriba <code class="inl">Singleton s;</code> o <code class="inl">new Singleton()</code>, lo que crearía instancias extra y rompería la garantía de "una sola". La única vía de obtener el objeto es <code class="inl">getInstance()</code>.</p>
+  <p>La variable <code class="inl">instance</code> es <b>static</b> porque debe ser <b>compartida por la clase entera</b> (no pertenecer a un objeto) y debe existir <b>antes</b> de crear cualquier objeto, ya que <code class="inl">getInstance()</code> —que también es estático— la consulta sin tener instancia. Si no fuera estática, no podría accederse desde un método estático.</p>
+  </div></details></div>
+
+  <!-- ABSTRACT FACTORY -->
+  <h3 id="abstract-factory" data-short="Abstract Factory">2.2 Abstract Factory</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Proporciona una <b>interfaz para crear familias de objetos relacionados</b> sin especificar sus clases concretas.</p></div>
+  <p><b>Problema que resuelve:</b> crear objetos relacionados sin acoplar el código cliente a implementaciones concretas (ej. botones y checkboxes que deben ser <i>todos</i> de Windows o <i>todos</i> de Linux, nunca mezclados).<br>
+  <b>Aplicaciones:</b> frameworks de UI, sistemas GUI multiplataforma, librerías de persistencia.</p>
+  <p><b>Guía de implementación:</b></p>
+  <ol>
+    <li>Definir <b>interfaces abstractas</b> para los productos (ej. <code class="inl">Button</code>, <code class="inl">CheckBox</code>).</li>
+    <li>Implementar <b>productos concretos</b> por familia (ej. <code class="inl">WindowsButton</code>, <code class="inl">LinuxButton</code>).</li>
+    <li>Definir una <b>interfaz abstracta de fábrica</b> con métodos para crear cada producto.</li>
+    <li>Implementar <b>fábricas concretas</b> que producen los objetos de una familia.</li>
+  </ol>
+  <script type="text/x-cpp" data-title="Abstract Factory — productos">
+// Productos ABSTRACTOS (interfaces): definen qué operaciones tendrán los productos
+class Button {
+public:
+    virtual void operation() = 0;   // virtual pura -> obliga a implementar
+};
+class CheckBox {
+public:
+    virtual void operation() = 0;
+};
+
+// Productos CONCRETOS de la familia "Windows"
+class WindowsButton : public Button {
+public:
+    void operation() override { cout << "Presionando Boton en Windows" << endl; }
+};
+class WindowsCheckBox : public CheckBox {
+public:
+    void operation() override { /* específico de Windows */ }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Abstract Factory — fábrica">
+// Fábrica ABSTRACTA: define los métodos para crear cada producto de la familia
+class AbstractFactory {
+public:
+    virtual Button*   createButton()   = 0;
+    virtual CheckBox* createCheckbox() = 0;
+};
+
+// Fábrica CONCRETA: implementa la creación para la familia Windows
+class WindowsFactory : public AbstractFactory {
+public:
+    Button* createButton() override { return new WindowsButton(); }
+    CheckBox* createCheckbox() override { return new WindowsCheckBox(); }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Abstract Factory — uso">
+int main() {
+    AbstractFactory* factory = new WindowsFactory();  // elijo la familia UNA vez
+
+    Button*   b = factory->createButton();    // todos los productos saldrán
+    CheckBox* c = factory->createCheckbox();  // de la MISMA familia (Windows)
+
+    b->operation();   // "Presionando Boton en Windows"
+    return 0;
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Clave del patrón</div><p>El cliente (<code class="inl">main</code>) trabaja con <b>punteros a las interfaces</b> (<code class="inl">AbstractFactory*</code>, <code class="inl">Button*</code>). Cambiando solo la línea de la fábrica concreta, cambia toda la familia de productos sin tocar el resto del código.</p></div>
+
+  <!-- BUILDER -->
+  <h3 id="builder" data-short="Builder">2.3 Builder</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Separa la <b>construcción de un objeto complejo</b> de su representación, permitiendo crearlo <b>paso a paso</b> encadenando métodos.</p></div>
+  <p><b>Problema que resuelve:</b> construir objetos con muchos atributos sin caer en la "explosión de constructores" (un constructor distinto por cada combinación de parámetros).<br>
+  <b>Aplicaciones:</b> creación de documentos, consultas SQL, objetos gráficos, emails.</p>
+  <p>La clave técnica es el <b>encadenamiento</b>: cada método de configuración devuelve <code class="inl">*this</code> (una referencia al propio Builder), así puedes llamar <code class="inl">.A().B().C()</code> seguido.</p>
+  <script type="text/x-cpp" data-title="Builder — la clase a construir (Email)">
+class Email {
+friend class Builder;          // el Builder podrá tocar los atributos privados de Email
+private:
+    string destinatario_, remitente_, asunto_, cuerpo_;
+public:
+    void enviar() {
+        cout << "Enviando email..." << endl;
+        cout << "De: " << remitente_ << endl;
+        cout << "Para: " << destinatario_ << endl;
+        cout << "Asunto: " << asunto_ << endl;
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Builder — el constructor paso a paso">
+class Builder {
+private:
+    Email* email_ = new Email();
+public:
+    Builder& Destinatario(const string& d) { email_->destinatario_ = d; return *this; }
+    Builder& Remitente(const string& r)    { email_->remitente_   = r; return *this; }
+    Builder& Asunto(const string& a)       { email_->asunto_      = a; return *this; }
+    Builder& Cuerpo(const string& c)       { email_->cuerpo_      = c; return *this; }
+    //       ^cada método devuelve *this -> permite encadenar .A().B().C()
+    Email* build() {                       // construye y valida al final
+        if (email_->remitente_.empty())
+            throw runtime_error("No se ingreso el remitente");
+        return email_;
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Builder — uso (encadenamiento)">
+int main() {
+    Builder builder;
+    Email* email = builder
+        .Destinatario("destinatario@example.com")
+        .Remitente("remitente@example.com")
+        .Asunto("Asunto del email")
+        .Cuerpo("Cuerpo del email")
+        .build();      // <- aquí se obtiene el Email ya armado
+    email->enviar();
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 Por qué funciona el encadenamiento</div><p>Cada método de configuración devuelve <code class="inl">Builder&amp;</code> (referencia al mismo builder) con <code class="inl">return *this;</code>. Por eso el resultado de <code class="inl">.Destinatario(...)</code> sigue siendo el builder, y puedes llamar al siguiente método sobre él. <code class="inl">build()</code> cierra el proceso y entrega el objeto final.</p></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 2.2</div>
+  <p>¿En qué se diferencian conceptualmente <b>Abstract Factory</b> y <b>Builder</b>, si los dos "crean objetos"?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p><b>Abstract Factory</b> se centra en crear <b>familias de objetos relacionados</b> (varios tipos: botón + checkbox) garantizando que sean compatibles entre sí; el objeto se obtiene "de golpe".</p>
+  <p><b>Builder</b> se centra en construir <b>un único objeto complejo paso a paso</b>, configurando sus partes/atributos uno a uno antes de obtener el resultado con <code class="inl">build()</code>. Útil cuando el objeto tiene muchos campos opcionales.</p>
+  </div></details></div>
+
+  <h3 id="creacion-quiz" data-short="Quiz Creación">2.4 Autoevaluación · Creación</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> ¿Qué garantiza el patrón Singleton?</p>
+    <ul class="opts">
+      <li data-correct="false">Que la clase tenga muchos constructores.</li>
+      <li data-correct="true">Que exista una única instancia de la clase en todo el programa.</li>
+      <li data-correct="false">Que los objetos se creen en familias compatibles.</li>
+      <li data-correct="false">Que el objeto se construya paso a paso.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> una sola instancia, con acceso global vía <code class="inl">getInstance()</code>. Constructor privado + instancia estática.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> En Builder, ¿por qué cada método de configuración hace <code class="inl">return *this;</code>?</p>
+    <ul class="opts">
+      <li data-correct="true">Para devolver el propio builder y permitir encadenar llamadas <code class="inl">.A().B().C()</code>.</li>
+      <li data-correct="false">Para liberar memoria.</li>
+      <li data-correct="false">Porque es obligatorio en todos los métodos de C++.</li>
+      <li data-correct="false">Para convertir el método en estático.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> al devolver una referencia al mismo objeto (<code class="inl">*this</code>), el resultado sigue siendo el builder y puedes llamar al siguiente método encadenado.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> Abstract Factory pertenece a la categoría de patrones de…</p>
+    <ul class="opts">
+      <li data-correct="false">Estructura.</li>
+      <li data-correct="false">Comportamiento.</li>
+      <li data-correct="true">Creación.</li>
+      <li data-correct="false">Concurrencia.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Singleton, Abstract Factory y Builder son todos de <b>creación</b> (se ocupan de cómo se crean los objetos).</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="creacion"> <span>He leído los patrones de creación.</span></div>
+</section>
+<!-- ====================== CAP 3 · ESTRUCTURA ====================== -->
+<section class="chapter" id="estructura">
+  <h2 data-num="3" data-short="Patrones de Estructura">Capítulo 3 · Patrones de Estructura</h2>
+  <p class="lead">Se centran en <b>cómo organizar y componer</b> clases y objetos en estructuras mayores. Cuatro en tu examen: Composite, Adapter, Decorator, Proxy.</p>
+
+  <!-- COMPOSITE -->
+  <h3 id="composite" data-short="Composite">3.1 Composite</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Organiza objetos en una <b>jerarquía tipo árbol</b> y permite tratar a un objeto individual y a un grupo de objetos <b>de la misma manera</b>.</p></div>
+  <p><b>Problema que resuelve:</b> manejar estructuras jerárquicas sin tener que comprobar "¿esto es un elemento suelto o una colección?". Aumenta la flexibilidad.<br>
+  <b>Aplicación típica:</b> una carpeta de archivos. Una carpeta contiene archivos individuales <b>o</b> más carpetas. Con Composite, tratas archivos y carpetas con la misma interfaz.</p>
+  <p><b>Tres roles:</b></p>
+  <div class="tw"><table>
+    <tr><th>Rol</th><th>Qué es</th><th>En el ejemplo</th></tr>
+    <tr><td><b>Componente</b></td><td>Interfaz común para individuos y grupos.</td><td><code>Componente</code></td></tr>
+    <tr><td><b>Hoja (Leaf)</b></td><td>Objeto individual; no contiene a otros.</td><td><code>Elemento</code> (archivo)</td></tr>
+    <tr><td><b>Compuesto</b></td><td>Contiene otros componentes (hojas o compuestos).</td><td><code>Grupo</code> (carpeta)</td></tr>
+  </table></div>
+  <script type="text/x-cpp" data-title="Composite — interfaz y hoja">
+#include <iostream>
+#include <vector>
+#include <memory>     // para shared_ptr
+
+// COMPONENTE: interfaz común
+class Componente {
+public:
+    virtual void mostrar() const = 0;
+    virtual ~Componente() = default;
+};
+
+// HOJA: un objeto individual (archivo)
+class Elemento : public Componente {
+private:
+    string nombre;
+public:
+    explicit Elemento(const string& nombre) : nombre(nombre) {}
+    void mostrar() const override { cout << "- " << nombre << endl; }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Composite — el compuesto (Grupo)">
+// COMPUESTO: contiene una colección de componentes
+class Grupo : public Componente {
+private:
+    string nombre;
+    vector<shared_ptr<Componente>> componentes;   // puede contener hojas y otros grupos
+public:
+    explicit Grupo(const string& nombre) : nombre(nombre) {}
+    void agregar(shared_ptr<Componente> c) { componentes.push_back(c); }
+    void mostrar() const override {
+        cout << "Grupo: " << nombre << endl;
+        for (const auto& c : componentes)
+            c->mostrar();      // RECURSIÓN: cada hijo se muestra a sí mismo
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Composite — uso">
+int main() {
+    auto item1 = make_shared<Elemento>("Archivo A");
+    auto item2 = make_shared<Elemento>("Archivo B");
+    auto carpeta = make_shared<Grupo>("Carpeta Principal");
+    carpeta->agregar(item1);
+    carpeta->agregar(item2);
+
+    auto subCarpeta = make_shared<Grupo>("Subcarpeta");
+    subCarpeta->agregar(make_shared<Elemento>("Archivo C"));
+    carpeta->agregar(subCarpeta);      // ¡una carpeta dentro de otra!
+
+    carpeta->mostrar();
+}
+/* Salida:
+Grupo: Carpeta Principal
+- Archivo A
+- Archivo B
+Grupo: Subcarpeta
+- Archivo C
+*/
+  </script>
+  <div class="box clave"><div class="bt">🔑 La magia</div><p>Tanto <code class="inl">Elemento</code> como <code class="inl">Grupo</code> implementan <code class="inl">mostrar()</code>. El cliente llama <code class="inl">mostrar()</code> sin saber si es un archivo o una carpeta. El <code class="inl">Grupo</code> recorre sus hijos y les pide a cada uno que se muestre → recursión natural sobre el árbol.</p></div>
+
+  <!-- ADAPTER -->
+  <h3 id="adapter" data-short="Adapter">3.2 Adapter</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Hace que <b>dos interfaces incompatibles trabajen juntas</b>, actuando como un <b>traductor/puente</b> entre el cliente y el objeto que se quiere usar.</p></div>
+  <p><b>Problema que resuelve:</b> usar una clase existente cuya interfaz no encaja con la que tu código espera, <b>sin modificar el código fuente</b> de esa clase.<br>
+  <b>Aplicaciones:</b> integrar librerías/frameworks externos; adaptar formatos (ej. mostrar una imagen PNG donde el sistema espera la interfaz de imagen genérica).</p>
+  <p><b>Guía:</b> (1) identificar la interfaz objetivo que el cliente espera; (2) crear una clase <code class="inl">Adapter</code> que implemente esa interfaz y contenga dentro al objeto a adaptar; (3) redirigir las llamadas de la interfaz objetivo a los métodos del objeto adaptado.</p>
+  <script type="text/x-cpp" data-title="Adapter — el problema">
+// Interfaz objetivo que el cliente sabe usar
+class IFormatoImagen {
+public:
+    virtual void mostrar() = 0;
+};
+class JPEGImagen : public IFormatoImagen {
+public:
+    void mostrar() override { cout << "Mostrando imagen JPEG..." << endl; }
+};
+
+// Clase "incompatible": su método se llama distinto (mostrarPNG) y NO hereda la interfaz
+class PNGImagen {
+public:
+    void mostrarPNG() { cout << "Mostrando imagen PNG..." << endl; }
+};
+
+int main() {
+    JPEGImagen jpg;  jpg.mostrar();      // OK
+    PNGImagen  png;  png.mostrar();      // ERROR: PNGImagen no tiene mostrar()
+}
+  </script>
+  <script type="text/x-cpp" data-title="Adapter — la solución">
+// ADAPTER: implementa la interfaz objetivo y traduce la llamada al objeto adaptado
+class AdapterPNG : public IFormatoImagen {
+private:
+    PNGImagen pngImagen;          // contiene al objeto incompatible
+public:
+    void mostrar() override {
+        pngImagen.mostrarPNG();   // traduce: mostrar()  ->  mostrarPNG()
+    }
+};
+
+int main() {
+    AdapterPNG adapter;
+    adapter.mostrar();   // ¡ahora PNG se usa con la MISMA interfaz que JPEG!
+    return 0;
+}
+  </script>
+
+  <!-- DECORATOR -->
+  <h3 id="decorator" data-short="Decorator">3.3 Decorator</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Añade <b>nuevas funcionalidades a un objeto dinámicamente</b>, sin modificar su clase, <b>envolviéndolo</b> en otro objeto (decorador).</p></div>
+  <p><b>Problema que resuelve:</b> extender el comportamiento de un objeto sin tocar su estructura interna ni afectar a otros objetos de su clase.<br>
+  <b>Aplicaciones:</b> añadir barras/menús a una ventana; aplicar filtros (brillo, contraste) a una imagen; sumar impuestos/descuentos a un pedido.</p>
+  <p>El truco: el <b>decorador hereda la misma interfaz</b> que el objeto que decora <b>y, además, guarda un puntero a él</b>. Cuando se le llama, hace su parte nueva y luego delega en el objeto envuelto.</p>
+  <script type="text/x-cpp" data-title="Decorator — interfaz y base">
+class Informe {
+public:
+    virtual void generar() = 0;
+};
+class InformeBase : public Informe {
+public:
+    void generar() override { cout << "Generando informe base..." << endl; }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Decorator — el decorador">
+// Decorador base: ES un Informe y CONTIENE un Informe (al que envuelve)
+class InformeDecorador : public Informe {
+protected:
+    Informe* informe;     // el objeto envuelto
+public:
+    InformeDecorador(Informe* informe) : informe(informe) {}
+    void generar() override { informe->generar(); }   // por defecto, delega
+};
+
+// Decorador concreto: añade un encabezado ANTES de delegar
+class EncabezadoDecorador : public InformeDecorador {
+private:
+    string encabezado;
+public:
+    EncabezadoDecorador(Informe* informe, const string& e)
+        : InformeDecorador(informe), encabezado(e) {}
+    void generar() override {
+        cout << "Agregando encabezado: " << encabezado << endl; // funcionalidad NUEVA
+        InformeDecorador::generar();                            // luego lo original
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Decorator — uso (envolver)">
+int main() {
+    InformeBase* base = new InformeBase();
+    // envolvemos 'base' con el decorador de encabezado:
+    EncabezadoDecorador* conEncabezado = new EncabezadoDecorador(base, "Informe de Empleados");
+    conEncabezado->generar();
+}
+/* Salida:
+Agregando encabezado: Informe de Empleados
+Generando informe base...
+*/
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Decorator vs. Adapter (confusión típica de examen)</div><p><b>Adapter</b> <i>cambia</i> la interfaz de un objeto para que encaje con otra que ya existe. <b>Decorator</b> <i>mantiene</i> la interfaz pero <i>añade</i> comportamiento nuevo envolviendo el objeto. Adapter = traducir; Decorator = sumar capas.</p></div>
+
+  <!-- PROXY -->
+  <h3 id="proxy" data-short="Proxy">3.4 Proxy</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Es un <b>intermediario</b> que controla el acceso a otro objeto, permitiendo hacer tareas <b>antes o después</b> de llegar al objeto real.</p></div>
+  <p><b>Problema que resuelve:</b> controlar el acceso a un objeto/recurso (verificar permisos, auditar, cachear) añadiendo una capa de indirección.<br>
+  <b>Aplicaciones:</b> caché de datos, control de acceso/autenticación, registro y auditoría.</p>
+  <p>El Proxy <b>implementa la misma interfaz</b> que el objeto real y <b>contiene una referencia a él</b>. Antes de delegar, decide si permite o no la operación.</p>
+  <script type="text/x-cpp" data-title="Proxy — interfaz y objeto real">
+class Video {
+public:
+    virtual void reproducir() = 0;
+};
+class VideoReal : public Video {
+private:
+    string titulo, url;
+public:
+    VideoReal(const string& t, const string& u) : titulo(t), url(u) {}
+    void reproducir() override {
+        cout << "Reproduciendo el video: " << titulo << endl;
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Proxy — el proxy controla el acceso">
+class ProxyVideo : public Video {
+private:
+    VideoReal videoReal;       // contiene al objeto real
+    bool tienePermiso;
+    bool regionPermitida;
+public:
+    ProxyVideo(const string& t, const string& u, bool permiso, bool region)
+        : videoReal(t, u), tienePermiso(permiso), regionPermitida(region) {}
+    void reproducir() override {
+        if (tienePermiso && regionPermitida)   // CONTROL de acceso antes de delegar
+            videoReal.reproducir();
+        else
+            cout << "No se puede reproducir el video. Permiso o region no validos." << endl;
+    }
+};
+
+int main() {
+    Video* v1 = new ProxyVideo("Video 1", "url1", true,  true);   // -> reproduce
+    Video* v2 = new ProxyVideo("Video 2", "url2", false, true);   // -> bloqueado
+    v1->reproducir();
+    v2->reproducir();
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Proxy vs. Decorator</div><p>Estructuralmente se parecen (ambos envuelven y comparten interfaz). La <b>intención</b> difiere: Decorator <b>añade funcionalidad</b>; Proxy <b>controla el acceso</b> (permisos, caché, logging) al mismo comportamiento.</p></div>
+
+  <h3 id="estructura-quiz" data-short="Quiz Estructura">3.5 Autoevaluación · Estructura</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> Quieres tratar archivos individuales y carpetas (que contienen archivos u otras carpetas) con la misma interfaz. ¿Qué patrón usas?</p>
+    <ul class="opts">
+      <li data-correct="true">Composite.</li>
+      <li data-correct="false">Singleton.</li>
+      <li data-correct="false">Proxy.</li>
+      <li data-correct="false">Builder.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Composite organiza objetos en árbol y trata hojas (archivos) y compuestos (carpetas) uniformemente.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> La diferencia esencial entre Adapter y Decorator es:</p>
+    <ul class="opts">
+      <li data-correct="false">Adapter usa templates y Decorator no.</li>
+      <li data-correct="true">Adapter cambia/traduce la interfaz; Decorator mantiene la interfaz y añade comportamiento.</li>
+      <li data-correct="false">Decorator garantiza una sola instancia.</li>
+      <li data-correct="false">No hay diferencia, son el mismo patrón.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Adapter = traductor entre interfaces incompatibles; Decorator = capas que suman funcionalidad sobre la misma interfaz.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> Un objeto que verifica permisos antes de permitir reproducir un video, con la misma interfaz que el video real, es un:</p>
+    <ul class="opts">
+      <li data-correct="false">Composite.</li>
+      <li data-correct="false">Decorator.</li>
+      <li data-correct="true">Proxy.</li>
+      <li data-correct="false">Adapter.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Proxy = intermediario que controla el acceso (permisos/caché/auditoría) al objeto real.</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="estructura"> <span>He leído los patrones de estructura.</span></div>
+</section>
+
+<!-- ====================== CAP 4 · COMPORTAMIENTO ====================== -->
+<section class="chapter" id="comportamiento">
+  <h2 data-num="4" data-short="Patrones de Comportamiento">Capítulo 4 · Patrones de Comportamiento</h2>
+  <p class="lead">Se centran en <b>cómo interactúan los objetos</b> y reparten responsabilidades. Tres en tu examen: Iterator, Memento, Observer.</p>
+
+  <!-- ITERATOR -->
+  <h3 id="iterator" data-short="Iterator">4.1 Iterator</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Permite <b>recorrer los elementos de una colección</b> de forma ordenada <b>sin conocer su estructura interna</b> (sin exponer los nodos/punteros).</p></div>
+  <p><b>Problema que resuelve:</b> recorrer una colección (ej. una lista enlazada) sin que el cliente tenga que manipular los <code class="inl">Node*</code> ni el puntero <code class="inl">next</code>. El iterador oculta esos detalles y el cliente solo ve valores.<br>
+  <b>Aplicaciones:</b> recorrer una lista de reproducción, recorrer resultados de una base de datos.</p>
+  <p><b>Guía:</b> el iterador ofrece métodos tipo <code class="inl">hasNext()</code> (¿queda algo?) y <code class="inl">next()</code> (dame el actual y avanza). La colección ofrece un método para entregar su iterador.</p>
+  <script type="text/x-cpp" data-title="Iterator — nodo e iterador">
+struct Node {
+    int value;
+    Node* next;
+    Node(int val, Node* nxt = nullptr) : value(val), next(nxt) {}
+};
+
+// El ITERADOR: solo sabe avanzar hacia adelante
+class ForwardIterator {
+private:
+    Node* current;        // en qué nodo va el recorrido
+public:
+    ForwardIterator(Node* start) : current(start) {}
+    bool hasNext() const { return current != nullptr; }  // ¿queda algo?
+    int next() {
+        int val = current->value;     // toma el valor actual
+        current = current->next;      // avanza al siguiente
+        return val;
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Iterator — la colección y el uso">
+class ForwardList {
+private:
+    Node* head;                       // el cliente NO ve esto
+public:
+    ForwardList() : head(nullptr) {}
+    void insertFront(int val) { head = new Node(val, head); }
+    ForwardIterator getIterator() { return ForwardIterator(head); } // entrega su iterador
+};
+
+int main() {
+    ForwardList lista;
+    lista.insertFront(10);
+    lista.insertFront(20);
+    lista.insertFront(30);            // orden: 30 -> 20 -> 10
+
+    ForwardIterator it = lista.getIterator();
+    while (it.hasNext())              // el cliente solo ve valores, no nodos
+        cout << it.next() << " ";     // 30 20 10
+}
+  </script>
+
+  <!-- MEMENTO -->
+  <h3 id="memento" data-short="Memento">4.2 Memento</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Permite <b>guardar y restaurar el estado</b> de un objeto <b>sin exponer su implementación interna</b>. Es la base del "deshacer".</p></div>
+  <p><b>Problema que resuelve:</b> crear puntos de restauración para revertir cambios y volver a un estado anterior.<br>
+  <b>Aplicaciones:</b> deshacer/rehacer en un editor de texto, partidas guardadas en videojuegos, integridad en transacciones.</p>
+  <p><b>Tres roles:</b> el <b>Memento</b> (guarda una foto del estado), el <b>Originador</b> (el objeto cuyo estado se guarda, ej. <code class="inl">Lienzo</code>) y el <b>Historial/Guardián</b> (almacena los mementos).</p>
+  <script type="text/x-cpp" data-title="Memento — el memento y el originador">
+// MEMENTO: una "foto" inmutable del estado
+class Memento {
+private:
+    string state;
+public:
+    Memento(const string& s) : state(s) {}
+    string getState() const { return state; }
+};
+
+// ORIGINADOR: el objeto cuyo estado guardamos/restauramos
+class Lienzo {
+private:
+    string contenido;
+public:
+    void dibujar(const string& figura) {
+        cout << "Dibujando " << figura << endl;
+        contenido += figura + ' ';
+    }
+    Memento guardarEstado() const { return Memento(contenido); }       // crea foto
+    void restaurarEstado(const Memento& m) { contenido = m.getState(); } // recupera foto
+    string getContenido() const { return contenido; }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Memento — el historial (guardián)">
+class Historial {
+private:
+    vector<Memento> estados;
+public:
+    void agregarEstado(const Memento& e) { estados.push_back(e); }
+    Memento getEstadoAnterior() {
+        if (estados.size() > 1) {
+            estados.pop_back();         // descarta el estado actual
+            return estados.back();      // devuelve el anterior
+        }
+        return Memento("");
+    }
+};
+
+int main() {
+    Lienzo lienzo;  Historial historial;
+    lienzo.dibujar("Cuadrado");   historial.agregarEstado(lienzo.guardarEstado());
+    lienzo.dibujar("Circulo");    historial.agregarEstado(lienzo.guardarEstado());
+    lienzo.dibujar("Triangulo");  historial.agregarEstado(lienzo.guardarEstado());
+    // contenido: "Cuadrado Circulo Triangulo"
+
+    lienzo.restaurarEstado(historial.getEstadoAnterior()); // DESHACER
+    // contenido: "Cuadrado Circulo"
+}
+  </script>
+
+  <!-- OBSERVER -->
+  <h3 id="observer" data-short="Observer">4.3 Observer</h3>
+  <div class="box def"><div class="bt">📐 En una frase</div><p>Define una dependencia <b>uno-a-muchos</b>: cuando un objeto (<b>sujeto</b>) cambia de estado, <b>notifica automáticamente</b> a todos sus <b>observadores</b>.</p></div>
+  <p><b>Problema que resuelve:</b> mantener varios objetos sincronizados con el estado de otro, de forma desacoplada.<br>
+  <b>Aplicaciones:</b> redes sociales (un post notifica a los seguidores), suscripciones a categorías de noticias, sistemas de notificaciones.</p>
+  <p><b>Guía:</b> (1) una interfaz <code class="inl">Observador</code> con un método <code class="inl">actualizar()</code>; (2) un <code class="inl">Sujeto</code> que mantiene una lista de observadores y métodos para registrarlos y notificarlos; (3) al cambiar el estado del sujeto, recorre la lista y llama a <code class="inl">actualizar()</code> en cada observador.</p>
+  <script type="text/x-cpp" data-title="Observer — observador y sujeto">
+// OBSERVADOR (interfaz)
+class Observador {
+public:
+    virtual void actualizar() = 0;
+};
+class ObservadorConcreto : public Observador {
+public:
+    void actualizar() override { cout << "ObservadorConcreto ha sido notificado" << endl; }
+};
+
+// SUJETO observable: mantiene la lista y notifica
+class Sujeto {
+private:
+    vector<Observador*> observadores;
+    bool cambio;
+public:
+    void agregarObservador(Observador* o) { observadores.push_back(o); }
+    void notificarObservadores() {
+        if (cambio)
+            for (Observador* o : observadores)   // uno-a-muchos
+                o->actualizar();
+    }
+    void setCambio(bool valor) {
+        cambio = valor;
+        if (cambio) notificarObservadores();     // al cambiar -> notifica a todos
+    }
+};
+  </script>
+  <script type="text/x-cpp" data-title="Observer — uso">
+int main() {
+    Sujeto sujeto;
+    ObservadorConcreto observador1;
+    sujeto.agregarObservador(&observador1);  // se suscribe
+
+    sujeto.setCambio(true);  // -> "ObservadorConcreto ha sido notificado"
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 Idea central de Observer</div><p>El sujeto no sabe <i>qué</i> hacen los observadores; solo conoce la interfaz <code class="inl">actualizar()</code>. Así puedes añadir/quitar observadores sin tocar el sujeto. Eso es bajo acoplamiento.</p></div>
+
+  <h3 id="comportamiento-quiz" data-short="Quiz Comportamiento">4.4 Autoevaluación · Comportamiento</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> Necesitas recorrer una lista enlazada sin exponer los <code class="inl">Node*</code> ni el puntero <code class="inl">next</code> al cliente. ¿Qué patrón?</p>
+    <ul class="opts">
+      <li data-correct="true">Iterator.</li>
+      <li data-correct="false">Memento.</li>
+      <li data-correct="false">Observer.</li>
+      <li data-correct="false">Adapter.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Iterator ofrece <code class="inl">hasNext()</code>/<code class="inl">next()</code> y oculta la estructura interna.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> El patrón base para implementar "deshacer/rehacer" guardando fotos del estado es:</p>
+    <ul class="opts">
+      <li data-correct="false">Observer.</li>
+      <li data-correct="true">Memento.</li>
+      <li data-correct="false">Composite.</li>
+      <li data-correct="false">Proxy.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Memento guarda y restaura el estado sin exponer la implementación interna del objeto.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> En Observer, ¿qué hace el sujeto cuando cambia su estado?</p>
+    <ul class="opts">
+      <li data-correct="false">Crea una nueva instancia única de sí mismo.</li>
+      <li data-correct="true">Recorre su lista de observadores y llama a <code class="inl">actualizar()</code> en cada uno.</li>
+      <li data-correct="false">Guarda una foto de su estado en un historial.</li>
+      <li data-correct="false">Traduce su interfaz a la del observador.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> dependencia uno-a-muchos: el sujeto notifica automáticamente a todos los observadores registrados.</div>
+  </div>
+
+  <div class="box examen"><div class="bt">📝 Tabla-resumen de los 10 patrones (memorízala)</div></div>
+  <div class="tw"><table>
+    <tr><th>Patrón</th><th>Categoría</th><th>Resuelve…</th></tr>
+    <tr><td>Singleton</td><td>Creación</td><td>Una única instancia global.</td></tr>
+    <tr><td>Abstract Factory</td><td>Creación</td><td>Crear familias de objetos compatibles.</td></tr>
+    <tr><td>Builder</td><td>Creación</td><td>Construir un objeto complejo paso a paso.</td></tr>
+    <tr><td>Composite</td><td>Estructura</td><td>Tratar individuos y grupos igual (árbol).</td></tr>
+    <tr><td>Adapter</td><td>Estructura</td><td>Hacer compatibles dos interfaces (traducir).</td></tr>
+    <tr><td>Decorator</td><td>Estructura</td><td>Añadir funcionalidad envolviendo el objeto.</td></tr>
+    <tr><td>Proxy</td><td>Estructura</td><td>Controlar el acceso a un objeto.</td></tr>
+    <tr><td>Iterator</td><td>Comportamiento</td><td>Recorrer una colección sin exponer su interior.</td></tr>
+    <tr><td>Memento</td><td>Comportamiento</td><td>Guardar/restaurar estado (deshacer).</td></tr>
+    <tr><td>Observer</td><td>Comportamiento</td><td>Notificar a muchos cuando uno cambia.</td></tr>
+  </table></div>
+
+  <div class="readchk"><input type="checkbox" data-k="comportamiento"> <span>He leído los patrones de comportamiento.</span></div>
+</section>
+<!-- ====================== CAP 5 · PILAS Y COLAS ====================== -->
+<section class="chapter" id="pilas">
+  <h2 data-num="5" data-short="Pilas y Colas">Capítulo 5 · Pilas y Colas</h2>
+  <p class="lead">Dos estructuras de datos lineales que se diferencian en <b>por dónde entran y salen</b> los elementos. Aquí entran el patrón <b>LIFO</b> (pila) y <b>FIFO</b> (cola), y verás la implementación con arreglos y con nodos enlazados.</p>
+
+  <!-- PILA TEORIA -->
+  <h3 id="pila-teoria" data-short="Pila (LIFO)">5.1 La Pila (Stack) · LIFO</h3>
+  <div class="box def"><div class="bt">📐 Definición</div><p>Una <b>pila</b> es una colección ordenada donde los elementos se insertan y se sacan <b>por el mismo extremo</b>, llamado <b>TOP</b> (tope/cima).</p></div>
+  <p>Su regla es <b>LIFO</b> (<i>Last In, First Out</i>): <b>el último en entrar es el primero en salir</b>. Como una pila de platos: pones platos arriba y retiras de arriba.</p>
+  <div class="fig"><svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="14">
+    <rect x="150" y="120" width="120" height="34" fill="#1b2030" stroke="#6ea8fe"/><text x="210" y="142" fill="#e7ebf3" text-anchor="middle">3 (base)</text>
+    <rect x="150" y="86" width="120" height="34" fill="#1b2030" stroke="#6ea8fe"/><text x="210" y="108" fill="#e7ebf3" text-anchor="middle">2</text>
+    <rect x="150" y="52" width="120" height="34" fill="#222838" stroke="#9b8cff" stroke-width="2"/><text x="210" y="74" fill="#fff" text-anchor="middle">5 ← TOP</text>
+    <text x="210" y="34" fill="#3fcf8e" text-anchor="middle">push/pop ocurren aquí ↑↓</text>
+  </svg><div class="cap">push(3), push(2), push(5) → el TOP es 5. El próximo pop() saca el 5.</div></div>
+  <p><b>Operaciones:</b></p>
+  <ul>
+    <li><code class="inl">push(e)</code>: apila <code class="inl">e</code> en el TOP. Tras apilarlo, ese elemento es el nuevo TOP.</li>
+    <li><code class="inl">pop()</code>: retira el elemento del TOP (solo se puede retirar el de arriba).</li>
+    <li><code class="inl">top()</code>: devuelve el elemento del TOP sin retirarlo.</li>
+    <li><code class="inl">empty()</code>/<code class="inl">full()</code>: ¿está vacía / llena?</li>
+  </ul>
+  <p><b>Aplicaciones reales:</b> el historial "Atrás" del navegador (cada página visitada se apila); la función deshacer/rehacer de los editores (cada acción se apila).</p>
+
+  <!-- PILA ESTATICA -->
+  <h3 id="pila-estatica" data-short="Pila estática (arreglo)">5.2 Pila estática (con arreglo)</h3>
+  <p>Se implementa sobre un <b>array de tamaño fijo</b> <code class="inl">MAX</code>. El atributo <code class="inl">top_index</code> guarda el índice del elemento en el TOP. Empieza en <code class="inl">-1</code> (pila vacía).</p>
+  <script type="text/x-cpp" data-title="PilaEstatica — la clase">
+template<typename T>
+class PilaEstatica {
+private:
+    static const int MAX = 3;   // tamaño máximo fijo
+    int top_index;              // índice del TOP (-1 si vacía)
+    T stack[MAX];               // arreglo estático de tipo T
+public:
+    PilaEstatica();
+    bool empty();
+    bool full();
+    void push(T);
+    void pop();
+    T top();
+};
+  </script>
+  <script type="text/x-cpp" data-title="PilaEstatica — constructor, empty, full">
+template<typename T>
+PilaEstatica<T>::PilaEstatica() : top_index(-1) {}   // vacía: top_index = -1
+
+template<typename T>
+bool PilaEstatica<T>::empty() { return top_index == -1; }      // sin elementos
+
+template<typename T>
+bool PilaEstatica<T>::full()  { return top_index == MAX - 1; } // índice tope = último
+  </script>
+  <script type="text/x-cpp" data-title="PilaEstatica — push, pop, top">
+template<typename T>
+void PilaEstatica<T>::push(T element) {
+    if (full()) { cout << "Error: Pila llena" << endl; return; }
+    stack[++top_index] = element;   // ++top_index PRIMERO sube el índice, luego asigna
+}
+
+template<typename T>
+void PilaEstatica<T>::pop() {
+    if (empty()) { cout << "Error: Pila vacia" << endl; return; }
+    top_index--;                    // basta con "bajar" el índice
+}
+
+template<typename T>
+T PilaEstatica<T>::top() {
+    if (empty()) { cout << "Error: Pila vacia" << endl; return T(); }
+    return stack[top_index];        // el del índice tope
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ El detalle de <code class="inl">++top_index</code></div><p>Es un <b>pre-incremento</b>: primero suma 1 a <code class="inl">top_index</code> y <i>después</i> usa el nuevo valor como índice. Así, si <code class="inl">top_index</code> era -1, pasa a 0 y guarda en <code class="inl">stack[0]</code>. En <code class="inl">pop()</code> no se borra nada: solo se baja el índice, y ese hueco se sobrescribirá en el próximo push.</p></div>
+
+  <!-- PILA DINAMICA -->
+  <h3 id="pila-dinamica" data-short="Pila dinámica (nodos)">5.3 Pila dinámica (con nodos enlazados)</h3>
+  <p>Sin límite de tamaño: cada elemento es un <b>Nodo</b> creado con <code class="inl">new</code>, que apunta al siguiente. El TOP es el primer nodo. Primero el nodo:</p>
+  <script type="text/x-cpp" data-title="Nodo genérico (sirve para pila y cola)">
+template<typename T>
+struct Nodo {
+    T valor;
+    Nodo<T>* next;        // dirección del siguiente nodo
+    Nodo(T valor, Nodo<T>* next) : valor(valor), next(next) {}
+};
+  </script>
+  <script type="text/x-cpp" data-title="Pila dinámica — la clase">
+template<typename T>
+class Pila {
+private:
+    int size_pila;        // número de elementos
+    Nodo<T>* nodo_top;    // puntero al nodo del TOP
+public:
+    Pila();
+    ~Pila();              // libera todos los nodos
+    bool empty();
+    int size();
+    void push(T);
+    void pop();
+    T top();
+};
+
+template<typename T>
+Pila<T>::Pila() : nodo_top(NULL), size_pila(0) {}
+
+template<typename T>
+bool Pila<T>::empty() { return nodo_top == NULL; }
+
+template<typename T>
+int Pila<T>::size() { return size_pila; }
+  </script>
+  <script type="text/x-cpp" data-title="Pila dinámica — push (insertar al inicio)">
+template<typename T>
+void Pila<T>::push(T e) {
+    // el nodo 'nuevo' apunta al que era TOP; luego 'nuevo' pasa a ser el TOP
+    Nodo<T>* nuevo = new Nodo<T>(e, nodo_top);
+    nodo_top = nuevo;
+    size_pila++;
+}
+  </script>
+  <script type="text/x-cpp" data-title="Pila dinámica — pop, top y destructor">
+template<typename T>
+void Pila<T>::pop() {
+    if (empty()) { cout << "Error: Pila vacia" << endl; return; }
+    Nodo<T>* temp = nodo_top;       // guardo el TOP actual
+    nodo_top = nodo_top->next;      // el nuevo TOP es el siguiente
+    delete temp;                    // libero el nodo viejo
+    size_pila--;
+}
+
+template<typename T>
+T Pila<T>::top() {
+    if (empty()) { cout << "Error: Pila vacia" << endl; return T(); }
+    return nodo_top->valor;
+}
+
+template<typename T>
+Pila<T>::~Pila() {                  // el destructor vacía la pila liberando memoria
+    while (!empty()) pop();
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 push en lista enlazada, paso a paso</div><p><code class="inl">new Nodo&lt;T&gt;(e, nodo_top)</code> crea un nodo cuyo <code class="inl">next</code> apunta al antiguo tope. Luego <code class="inl">nodo_top = nuevo</code> hace que el nuevo nodo sea la cima. Insertar al inicio es O(1): no hay que recorrer nada.</p></div>
+
+  <!-- COLA -->
+  <h3 id="cola" data-short="Cola (FIFO)">5.4 La Cola (Queue) · FIFO</h3>
+  <div class="box def"><div class="bt">📐 Definición</div><p>Una <b>cola</b> inserta por un extremo (<b>back</b>/final) y saca por el otro (<b>front</b>/frente). Como la fila del banco: el primero que llega es el primero en ser atendido.</p></div>
+  <p>Su regla es <b>FIFO</b> (<i>First In, First Out</i>): <b>el primero en entrar es el primero en salir</b>.</p>
+  <div class="fig"><svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="14">
+    <text x="60" y="30" fill="#3fcf8e" text-anchor="middle">enqueue →</text>
+    <rect x="120" y="40" width="60" height="40" fill="#1b2030" stroke="#6ea8fe"/><text x="150" y="65" fill="#e7ebf3" text-anchor="middle">3</text>
+    <rect x="180" y="40" width="60" height="40" fill="#1b2030" stroke="#6ea8fe"/><text x="210" y="65" fill="#e7ebf3" text-anchor="middle">7</text>
+    <rect x="240" y="40" width="60" height="40" fill="#1b2030" stroke="#6ea8fe"/><text x="270" y="65" fill="#e7ebf3" text-anchor="middle">4</text>
+    <rect x="300" y="40" width="60" height="40" fill="#1b2030" stroke="#6ea8fe"/><text x="330" y="65" fill="#e7ebf3" text-anchor="middle">2</text>
+    <text x="150" y="100" fill="#9b8cff" text-anchor="middle">FRONT (sale)</text>
+    <text x="330" y="100" fill="#ffcf6b" text-anchor="middle">BACK (entra)</text>
+    <text x="420" y="65" fill="#ff6b6b" text-anchor="middle">→ dequeue</text>
+  </svg><div class="cap">Se inserta por el back y se elimina por el front. El primero en llegar (front) es el primero en salir.</div></div>
+  <p><b>Operaciones:</b> <code class="inl">push/enqueue</code> (añade al final), <code class="inl">pop/dequeue</code> (elimina del frente), <code class="inl">front()</code> (primero), <code class="inl">back()</code> (último).<br>
+  <b>Aplicaciones:</b> procesos concurrentes (tareas atendidas por orden de llegada), sistemas de tickets/atención telefónica, acceso a recursos compartidos.</p>
+  <script type="text/x-cpp" data-title="Cola dinámica — la clase">
+template<typename T>
+class Cola {
+private:
+    int size_cola;
+    Nodo<T>* nodo_front;   // frente: por aquí se saca
+    Nodo<T>* nodo_back;    // final: por aquí se mete
+public:
+    Cola();
+    bool empty();  int size();
+    T front();     T back();
+    void push(T);  void pop();
+};
+
+template<typename T>
+Cola<T>::Cola() : size_cola(0), nodo_front(NULL), nodo_back(NULL) {}
+
+template<typename T> bool Cola<T>::empty() { return size_cola == 0; }
+template<typename T> int  Cola<T>::size()  { return size_cola; }
+template<typename T> T    Cola<T>::front() { return nodo_front->valor; }
+template<typename T> T    Cola<T>::back()  { return nodo_back->valor; }
+  </script>
+  <script type="text/x-cpp" data-title="Cola dinámica — push (al final)">
+template<typename T>
+void Cola<T>::push(T e) {
+    Nodo<T>* nuevo = new Nodo<T>(e, NULL);   // el nuevo será el último -> next = NULL
+    if (empty())
+        nodo_front = nuevo;                  // si estaba vacía, también es el frente
+    else
+        nodo_back->next = nuevo;             // el antiguo último apunta al nuevo
+    nodo_back = nuevo;                       // el nuevo pasa a ser el back
+    size_cola++;
+}
+  </script>
+  <script type="text/x-cpp" data-title="Cola dinámica — pop (del frente)">
+template<typename T>
+void Cola<T>::pop() {
+    if (!empty()) {
+        Nodo<T>* tmp = nodo_front;           // guardo el frente
+        nodo_front = nodo_front->next;       // el nuevo frente es el siguiente
+        delete tmp;                          // libero el viejo frente
+        size_cola--;
+        if (empty()) nodo_back = NULL;       // si quedó vacía, back también es NULL
+    }
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Pila vs. Cola — lo que más confunde</div><p>Las dos usan nodos. La diferencia es <b>dónde</b> se inserta y se elimina. Pila: inserta y elimina en el <b>mismo</b> extremo (TOP) → LIFO. Cola: inserta en el <b>back</b> y elimina en el <b>front</b> → FIFO. Por eso la cola necesita <b>dos</b> punteros (front y back) y la pila solo uno (top).</p></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 5.1</div>
+  <p>Sobre una pila vacía se ejecuta: <code class="inl">push(2); push(4); push(3); pop(); push(9); pop();</code> ¿Qué devuelve <code class="inl">top()</code> y cuánto vale <code class="inl">size()</code>?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>Seguimos el estado (TOP a la derecha):</p>
+  <ol>
+    <li><code class="inl">push(2)</code> → [2]</li>
+    <li><code class="inl">push(4)</code> → [2,4]</li>
+    <li><code class="inl">push(3)</code> → [2,4,3]</li>
+    <li><code class="inl">pop()</code> → [2,4] (sale el 3, que era el TOP)</li>
+    <li><code class="inl">push(9)</code> → [2,4,9]</li>
+    <li><code class="inl">pop()</code> → [2,4] (sale el 9)</li>
+  </ol>
+  <p><b><code class="inl">top()</code> = 4</b> y <b><code class="inl">size()</code> = 2</b>. Es el ejemplo exacto de tus diapositivas.</p>
+  </div></details></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 5.2</div>
+  <p>Sobre una cola vacía: <code class="inl">push(7); push(2); push(5); pop();</code> ¿Qué dan <code class="inl">front()</code> y <code class="inl">back()</code>?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>[7] → [7,2] → [7,2,5] → <code class="inl">pop()</code> saca el <b>frente</b> (7) → [2,5].</p>
+  <p><b><code class="inl">front()</code> = 2</b> (el más antiguo que queda) y <b><code class="inl">back()</code> = 5</b> (el último insertado). Recuerda: FIFO saca por el frente.</p>
+  </div></details></div>
+
+  <h3 id="pilas-quiz" data-short="Quiz Pilas/Colas">5.5 Autoevaluación · Pilas y Colas</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> "El último en entrar es el primero en salir" describe a una…</p>
+    <ul class="opts">
+      <li data-correct="true">Pila (LIFO).</li>
+      <li data-correct="false">Cola (FIFO).</li>
+      <li data-correct="false">Lista ordenada.</li>
+      <li data-correct="false">Árbol binario.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> LIFO = Last In, First Out = pila. La cola es FIFO.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> ¿Por qué la cola dinámica necesita dos punteros (<code class="inl">front</code> y <code class="inl">back</code>) y la pila solo uno?</p>
+    <ul class="opts">
+      <li data-correct="false">Por eficiencia de memoria.</li>
+      <li data-correct="true">Porque la cola inserta por un extremo (back) y elimina por el otro (front), mientras la pila usa un único extremo (top).</li>
+      <li data-correct="false">Porque la cola usa templates y la pila no.</li>
+      <li data-correct="false">No es cierto, ambas usan dos punteros.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> insertar y eliminar en extremos distintos obliga a recordar ambos extremos.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> En la pila dinámica, ¿qué hace <code class="inl">new Nodo&lt;T&gt;(e, nodo_top)</code> dentro de <code class="inl">push</code>?</p>
+    <ul class="opts">
+      <li data-correct="true">Crea un nodo con valor <code class="inl">e</code> cuyo <code class="inl">next</code> apunta al antiguo TOP, para insertarlo al inicio.</li>
+      <li data-correct="false">Elimina el nodo del tope.</li>
+      <li data-correct="false">Recorre toda la pila hasta el final.</li>
+      <li data-correct="false">Copia la pila completa.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> el nuevo nodo enlaza con el antiguo tope y luego se convierte en el nuevo tope (inserción al inicio, O(1)).</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="pilas"> <span>He leído pilas y colas.</span></div>
+</section>
+
+<!-- ====================== CAP 6 · BST ====================== -->
+<section class="chapter" id="bst">
+  <h2 data-num="6" data-short="Árboles Binarios de Búsqueda">Capítulo 6 · Árboles Binarios de Búsqueda (BST)</h2>
+  <p class="lead">Un árbol es una estructura <b>no lineal y jerárquica</b>. El BST añade una regla de orden que permite buscar en tiempo logarítmico. Aquí entra mucha <b>recursión</b> (repasa la sección 0.11 si hace falta).</p>
+
+  <h3 id="bst-arbol" data-short="¿Qué es un árbol?">6.1 Árboles y árboles binarios</h3>
+  <div class="box def"><div class="bt">📐 Definición</div><p>Un <b>árbol</b> es una estructura de datos no lineal compuesta por <b>nodos interconectados</b>. Cada nodo puede tener cero o más hijos, creando una jerarquía con padres e hijos.</p></div>
+  <ul>
+    <li><b>Raíz:</b> el nodo de más arriba (sin padre).</li>
+    <li><b>Hojas:</b> los nodos sin hijos (los de más abajo).</li>
+    <li><b>Árbol binario:</b> cada nodo tiene <b>como máximo dos hijos</b>: uno <code class="inl">left</code> (izquierdo) y otro <code class="inl">right</code> (derecho). Cada nodo guarda además una <b>clave/dato</b>.</li>
+  </ul>
+  <p><b>Aplicaciones de árboles:</b> sistemas de archivos (directorios y subdirectorios), diccionarios y tablas de símbolos, compiladores (variables y funciones).</p>
+
+  <h3 id="bst-propiedad" data-short="Propiedad del BST">6.2 La propiedad del BST</h3>
+  <div class="box clave"><div class="bt">🔑 La regla de oro del BST</div><p>Para todo nodo <code class="inl">n</code>: el hijo <b>izquierdo</b> tiene dato <b>menor</b> (<code class="inl">x.dato &lt; n.dato</code>) y el hijo <b>derecho</b> tiene dato <b>mayor</b> (<code class="inl">y.dato &gt; n.dato</code>). Y esto se cumple <b>en todo el árbol</b>, recursivamente.</p></div>
+  <div class="fig"><svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="13">
+    <line x1="180" y1="35" x2="110" y2="90" stroke="#3a445c"/><line x1="180" y1="35" x2="250" y2="90" stroke="#3a445c"/>
+    <line x1="110" y1="90" x2="70" y2="145" stroke="#3a445c"/><line x1="110" y1="90" x2="150" y2="145" stroke="#3a445c"/>
+    <line x1="250" y1="90" x2="290" y2="145" stroke="#3a445c"/>
+    <circle cx="180" cy="30" r="20" fill="#222838" stroke="#9b8cff" stroke-width="2"/><text x="180" y="35" fill="#fff" text-anchor="middle">50</text>
+    <circle cx="110" cy="90" r="20" fill="#1b2030" stroke="#6ea8fe"/><text x="110" y="95" fill="#e7ebf3" text-anchor="middle">30</text>
+    <circle cx="250" cy="90" r="20" fill="#1b2030" stroke="#6ea8fe"/><text x="250" y="95" fill="#e7ebf3" text-anchor="middle">60</text>
+    <circle cx="70" cy="150" r="20" fill="#1b2030" stroke="#6ea8fe"/><text x="70" y="155" fill="#e7ebf3" text-anchor="middle">20</text>
+    <circle cx="150" cy="150" r="20" fill="#1b2030" stroke="#6ea8fe"/><text x="150" y="155" fill="#e7ebf3" text-anchor="middle">40</text>
+    <circle cx="290" cy="150" r="20" fill="#1b2030" stroke="#6ea8fe"/><text x="290" y="155" fill="#e7ebf3" text-anchor="middle">70</text>
+  </svg><div class="cap">BST tras insertar 50, 30, 20, 40, 60, 70. Izquierda &lt; nodo &lt; derecha en todos los niveles.</div></div>
+
+  <h3 id="bst-impl" data-short="Implementación: insertar y buscar">6.3 Implementación: Nodo, insertar y buscar</h3>
+  <script type="text/x-cpp" data-title="BST — clase Nodo y clase BST">
+struct Nodo {
+    int dato;
+    Nodo* left;
+    Nodo* right;
+    Nodo(int dato) {           // constructor: un nodo nace sin hijos
+        this->dato = dato;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+class BST {
+private:
+    Nodo* raiz = nullptr;
+    Nodo* insertarNodoAux(Nodo* nodo, int dato);  // auxiliares recursivas (privadas)
+    Nodo* buscarNodoAux(Nodo* nodo, int dato);
+public:
+    void insertarNodo(int dato);
+    Nodo* buscarNodo(int dato);
+};
+  </script>
+  <script type="text/x-cpp" data-title="BST — insertar (recursivo)">
+void BST::insertarNodo(int dato) {
+    raiz = insertarNodoAux(raiz, dato);   // empieza por la raíz
+}
+
+Nodo* BST::insertarNodoAux(Nodo* nodo, int dato) {
+    if (nodo == nullptr)                  // CASO BASE: hueco vacío -> aquí va el nodo nuevo
+        return new Nodo(dato);
+    if (dato < nodo->dato)                // menor -> baja a la IZQUIERDA
+        nodo->left = insertarNodoAux(nodo->left, dato);
+    else if (dato > nodo->dato)           // mayor -> baja a la DERECHA
+        nodo->right = insertarNodoAux(nodo->right, dato);
+    return nodo;                          // (si es igual, no inserta duplicados)
+}
+  </script>
+  <script type="text/x-cpp" data-title="BST — buscar (recursivo)">
+Nodo* BST::buscarNodo(int dato) {
+    return buscarNodoAux(raiz, dato);
+}
+
+Nodo* BST::buscarNodoAux(Nodo* nodo, int dato) {
+    if (nodo == nullptr || nodo->dato == dato)  // no está, o lo encontré
+        return nodo;
+    if (dato < nodo->dato)                       // menor -> busca a la izquierda
+        return buscarNodoAux(nodo->left, dato);
+    else                                         // mayor -> busca a la derecha
+        return buscarNodoAux(nodo->right, dato);
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 Por qué es rápido (tiempo logarítmico)</div><p>En cada comparación descartas <b>la mitad</b> del árbol (si buscas algo menor, ni miras la rama derecha). Por eso, en un árbol equilibrado, insertar y buscar cuestan O(log n) en lugar de O(n).</p></div>
+
+  <h3 id="bst-recorridos" data-short="Recorridos In/Pre/Post">6.4 Recorridos: InOrder, PreOrder, PostOrder</h3>
+  <p>Hay tres formas clásicas de visitar todos los nodos. La diferencia es <b>cuándo</b> visitas el nodo actual respecto a sus subárboles. Usa el árbol de ejemplo de la derecha: raíz A, hijos B y C; B tiene hijos D y E.</p>
+  <div class="tw"><table>
+    <tr><th>Recorrido</th><th>Orden</th><th>Resultado (árbol A-B-C-D-E)</th><th>Para qué sirve</th></tr>
+    <tr><td><b>InOrder</b></td><td>Izquierda → <b>Nodo</b> → Derecha</td><td>B, A, D, C, E</td><td>En un BST, da los valores <b>ordenados ascendentemente</b>.</td></tr>
+    <tr><td><b>PreOrder</b></td><td><b>Nodo</b> → Izquierda → Derecha</td><td>A, B, D, E, C</td><td>Crear una <b>copia</b> del árbol / reconstruirlo.</td></tr>
+    <tr><td><b>PostOrder</b></td><td>Izquierda → Derecha → <b>Nodo</b></td><td>B, D, E, C, A</td><td><b>Liberar memoria</b> (borra hojas antes que la raíz).</td></tr>
+  </table></div>
+  <script type="text/x-cpp" data-title="Los tres recorridos (lo único que cambia es el orden de las 3 líneas)">
+void BST::imprimirEnOrdenAux(Nodo* nodo) {     // IZQUIERDA - NODO - DERECHA
+    if (nodo == nullptr) return;
+    imprimirEnOrdenAux(nodo->left);
+    cout << nodo->dato << " ";                 // visita en el MEDIO
+    imprimirEnOrdenAux(nodo->right);
+}
+
+void BST::imprimirPreOrdenAux(Nodo* nodo) {    // NODO - IZQUIERDA - DERECHA
+    if (nodo == nullptr) return;
+    cout << nodo->dato << " ";                 // visita PRIMERO
+    imprimirPreOrdenAux(nodo->left);
+    imprimirPreOrdenAux(nodo->right);
+}
+
+void BST::imprimirPostOrdenAux(Nodo* nodo) {   // IZQUIERDA - DERECHA - NODO
+    if (nodo == nullptr) return;
+    imprimirPostOrdenAux(nodo->left);
+    imprimirPostOrdenAux(nodo->right);
+    cout << nodo->dato << " ";                 // visita al FINAL
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Truco para no confundirlos</div><p>El prefijo te dice <b>cuándo se visita el nodo actual</b>: <b>Pre</b>=antes (primero el nodo), <b>In</b>=en medio, <b>Post</b>=después (al final). Los subárboles siempre van izquierda antes que derecha. <b>InOrder en un BST = orden ascendente</b>: pregunta clásica de examen.</p></div>
+  <script type="text/x-cpp" data-title="El destructor usa PostOrder (borra hijos antes que el padre)">
+void BST::destruirArbol(Nodo* nodo) {
+    if (nodo == nullptr) return;
+    destruirArbol(nodo->left);    // primero el subárbol izquierdo
+    destruirArbol(nodo->right);   // luego el derecho
+    delete nodo;                  // y AL FINAL este nodo (ya sin hijos)
+}
+  </script>
+
+  <h3 id="bst-ops" data-short="Tamaño y altura">6.5 Tamaño y altura del árbol</h3>
+  <p>Dos operaciones recursivas muy preguntables:</p>
+  <script type="text/x-cpp" data-title="size (número total de nodos)">
+int BST::sizeAux(Nodo* nodo) {
+    if (nodo == nullptr) return 0;        // un árbol vacío tiene 0 nodos
+    return 1 + sizeAux(nodo->left) + sizeAux(nodo->right);  // este + izq + der
+}
+  </script>
+  <script type="text/x-cpp" data-title="height (altura = camino más largo raíz→hoja)">
+int BST::heightAux(Nodo* nodo) {
+    if (nodo == nullptr) return -1;       // OJO: árbol vacío = -1 (convención de tu curso)
+    return 1 + max(heightAux(nodo->left), heightAux(nodo->right));
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ Detalle que cae</div><p>En tu material, la altura de un árbol vacío es <b>-1</b> (no 0). Así, una hoja tiene altura <code class="inl">1 + max(-1,-1) = 0</code>. El <code class="inl">size</code> de un árbol vacío sí es 0.</p></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 6.1</div>
+  <p>Insertas en este orden en un BST vacío: <code class="inl">50, 30, 20, 40, 60</code>. (a) Dibuja el árbol. (b) Da el recorrido InOrder. (c) ¿Cuál es la altura?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p><b>(a)</b> 50 es la raíz. 30 &lt; 50 → izquierda. 20 &lt; 50 → izq; 20 &lt; 30 → izq de 30. 40 &lt; 50 → izq; 40 &gt; 30 → derecha de 30. 60 &gt; 50 → derecha de 50.</p>
+  <pre style="font-family:var(--mono);color:#cfe9f0;background:#0d1119;padding:12px;border-radius:8px">        50
+       /  \
+      30    60
+     /  \
+    20   40</pre>
+  <p><b>(b) InOrder</b> (izq-nodo-der) = <b>20, 30, 40, 50, 60</b> → ¡ascendente, como debe ser en un BST!</p>
+  <p><b>(c)</b> El camino más largo es 50→30→20 (o 50→30→40), o sea 2 aristas. Con la convención del curso (vacío = -1, hoja = 0): la <b>altura es 2</b>.</p>
+  </div></details></div>
+
+  <h3 id="bst-quiz" data-short="Quiz BST">6.6 Autoevaluación · BST</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> ¿Qué recorrido de un BST devuelve los valores en orden ascendente?</p>
+    <ul class="opts">
+      <li data-correct="false">PreOrder.</li>
+      <li data-correct="true">InOrder.</li>
+      <li data-correct="false">PostOrder.</li>
+      <li data-correct="false">Ninguno; hay que ordenarlos aparte.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> InOrder (izq-nodo-der) recorre las claves de menor a mayor por la propiedad del BST.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> Insertas 8 en un BST cuyo nodo actual tiene dato 5. ¿Hacia dónde sigue?</p>
+    <ul class="opts">
+      <li data-correct="false">Hacia la izquierda (left).</li>
+      <li data-correct="true">Hacia la derecha (right), porque 8 &gt; 5.</li>
+      <li data-correct="false">Reemplaza al nodo 5.</li>
+      <li data-correct="false">Se descarta.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> mayor → derecha; menor → izquierda. Es la regla del BST.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> ¿Para qué se usa el recorrido PostOrder en el destructor?</p>
+    <ul class="opts">
+      <li data-correct="true">Para borrar primero los hijos y al final el padre, evitando perder referencias.</li>
+      <li data-correct="false">Para imprimir en orden ascendente.</li>
+      <li data-correct="false">Para copiar el árbol.</li>
+      <li data-correct="false">Para buscar más rápido.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> PostOrder (izq-der-nodo) garantiza eliminar las hojas antes que sus padres, liberando memoria de forma segura.</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="bst"> <span>He leído árboles binarios de búsqueda.</span></div>
+</section>
+<!-- ====================== CAP 7 · DFS Y BFS ====================== -->
+<section class="chapter" id="dfsbfs">
+  <h2 data-num="7" data-short="DFS y BFS">Capítulo 7 · Grafos · DFS y BFS</h2>
+  <p class="lead">Un <b>grafo</b> generaliza la idea de árbol: nodos conectados por aristas, sin la restricción jerárquica. DFS y BFS son las dos formas básicas de recorrerlo. La clave: <b>DFS usa una pila, BFS usa una cola</b>.</p>
+
+  <h3 id="grafo-teoria" data-short="Teoría de grafos">7.1 Teoría de grafos</h3>
+  <div class="box def"><div class="bt">📐 Definición</div><p>Un <b>grafo</b> es un conjunto de <b>vértices</b> (nodos) conectados por <b>aristas</b> (enlaces). Formalmente <code class="inl">G = (V, E)</code>, donde V es el conjunto de vértices y E el de aristas.</p></div>
+  <p>Sirven para representar relaciones y conexiones: encontrar caminos, buscar componentes conectados, detectar ciclos, etc.</p>
+  <h4>Tipos de grafos (posible pregunta de definición)</h4>
+  <div class="tw"><table>
+    <tr><th>Tipo</th><th>Definición</th></tr>
+    <tr><td><b>Grafo simple</b></td><td>Acepta <b>solo una arista</b> para unir dos vértices.</td></tr>
+    <tr><td><b>Multigrafo</b></td><td>Acepta <b>más de una arista</b> entre los mismos dos vértices.</td></tr>
+    <tr><td><b>Pseudografo</b></td><td>Acepta <b>bucles</b> (una arista de un vértice a sí mismo).</td></tr>
+    <tr><td><b>Grafo dirigido</b></td><td>Las aristas tienen <b>dirección</b> (flechas). No acepta más de una arista entre dos vértices.</td></tr>
+    <tr><td><b>Multigrafo dirigido</b></td><td>Acepta <b>múltiples aristas dirigidas</b>.</td></tr>
+    <tr><td><b>Grafo conexo</b></td><td>Todos sus vértices están conectados por al menos un camino. (Si no, es <b>no conexo</b>.)</td></tr>
+    <tr><td><b>Grafo ponderado</b></td><td>Cada arista tiene un <b>peso/costo</b> (lo usa Dijkstra y Kruskal).</td></tr>
+  </table></div>
+
+  <h3 id="dfs" data-short="Algoritmo DFS">7.2 DFS — Búsqueda en Profundidad</h3>
+  <div class="box def"><div class="bt">📐 DFS (Depth-First Search)</div><p>Explora el grafo <b>lo más profundo posible</b> por un camino antes de <b>retroceder</b> (backtracking) a probar otros. Se ayuda de una <b>pila</b> (stack).</p></div>
+  <p><b>Analogía:</b> recorrer un laberinto siguiendo un pasillo hasta el fondo; cuando no hay salida, retrocedes y pruebas otro.<br>
+  <b>Aplicaciones:</b> detección de ciclos, componentes conectados, generación de laberintos, base de algoritmos de árbol de expansión (como Prim).</p>
+  <h4>Pseudocódigo (iterativo)</h4>
+  <script type="text/x-cpp" data-title="DFS — pseudocódigo">
+DFS(inicio):
+    crear una PILA
+    apilar 'inicio'
+    mientras la pila no esté vacía:
+        nodo = sacar el TOP de la pila
+        si nodo no ha sido visitado:
+            marcar nodo como visitado
+            procesar nodo (imprimir)
+            para cada vecino no visitado:
+                apilar el vecino
+  </script>
+  <script type="text/x-cpp" data-title="DFS — implementación en C++">
+template<typename T>
+struct Grafo {
+    unordered_map<T, unordered_set<T>> g_map;   // nodo -> conjunto de vecinos
+    void nueva_arista(T v1, T v2);
+    void DFS(T u);
+};
+
+template <typename T>
+void Grafo<T>::DFS(T u) {
+    stack<T> s;                          // DFS usa PILA
+    s.push(u);
+    unordered_set<T> visitados;
+    while (!s.empty()) {
+        T top = s.top();  s.pop();       // saca el del tope
+        if (visitados.find(top) == visitados.end()) {   // si no fue visitado
+            visitados.insert(top);
+            cout << "Visitando: " << top << endl;
+            for (const T& next : g_map[top])             // sus vecinos
+                if (visitados.find(next) == visitados.end())
+                    s.push(next);
+        }
+    }
+}
+  </script>
+  <div class="box nota"><div class="bt">ℹ️ Sobre <code class="inl">visitados.find(x) == visitados.end()</code></div><p>Es la forma de la STL de preguntar "¿<code class="inl">x</code> NO está en el conjunto?". <code class="inl">find</code> devuelve <code class="inl">end()</code> cuando no lo encuentra. Marcar visitados evita procesar un nodo dos veces y entrar en bucles.</p></div>
+
+  <h3 id="bfs" data-short="Algoritmo BFS">7.3 BFS — Búsqueda en Anchura</h3>
+  <div class="box def"><div class="bt">📐 BFS (Breadth-First Search)</div><p>Explora el grafo <b>por niveles/capas</b>: primero todos los vecinos del nodo inicial, luego los vecinos de esos, y así. Se ayuda de una <b>cola</b> (queue).</p></div>
+  <p><b>Analogía:</b> explorar el laberinto en anillos concéntricos, primero lo más cercano.<br>
+  <b>Aplicaciones:</b> <b>camino más corto en grafos no ponderados</b>, recorrer por niveles, redes sociales (conexiones/recomendaciones), resolución de laberintos.</p>
+  <script type="text/x-cpp" data-title="BFS — implementación en C++ (idéntica a DFS salvo PILA→COLA)">
+template<typename T>
+void Grafo<T>::BFS(T u) {
+    queue<T> Q;                          // BFS usa COLA
+    Q.push(u);
+    unordered_set<T> visitados;
+    while (Q.size() != 0) {
+        T v = Q.front();  Q.pop();       // saca el del FRENTE (no el tope)
+        if (visitados.find(v) == visitados.end()) {
+            visitados.insert(v);
+            cout << "Visitando -> " << v << endl;
+            for (const T& e : g_map[v])
+                if (visitados.find(e) == visitados.end())
+                    Q.push(e);
+        }
+    }
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 DFS vs. BFS: la ÚNICA diferencia estructural</div><p>El código es casi idéntico. DFS usa una <b>pila</b> (saca el último que metió → se va a lo profundo). BFS usa una <b>cola</b> (saca el primero que metió → avanza por niveles). Cambia <code class="inl">stack</code>↔<code class="inl">queue</code> y <code class="inl">top</code>↔<code class="inl">front</code>, y tienes el otro algoritmo.</p></div>
+  <div class="tw"><table>
+    <tr><th></th><th>DFS</th><th>BFS</th></tr>
+    <tr><td>Estructura auxiliar</td><td>Pila (stack)</td><td>Cola (queue)</td></tr>
+    <tr><td>Forma de explorar</td><td>En profundidad (un camino al fondo)</td><td>En anchura (por niveles)</td></tr>
+    <tr><td>Camino más corto (no ponderado)</td><td>No garantizado</td><td><b>Sí</b></td></tr>
+    <tr><td>Complejidad</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+  </table></div>
+
+  <h3 id="grafo-correctitud" data-short="Correctitud y complejidad">7.4 Prueba de correctitud y complejidad</h3>
+  <p>Tu material demuestra la correctitud por <b>inducción</b>. Resumen de lo que debes saber explicar:</p>
+  <ul>
+    <li><b>DFS (inducción):</b> hipótesis = "en cada llamada se han visitado todos los nodos alcanzables hasta el actual". <b>Caso base:</b> se visita el nodo inicial (trivial). <b>Paso inductivo:</b> al elegir un vecino no visitado, por la hipótesis ya se visitaron los anteriores, así que al visitar el vecino se siguen visitando todos los alcanzables. El algoritmo termina cuando todos los nodos alcanzables han sido visitados.</li>
+    <li><b>BFS (inducción):</b> hipótesis = "el algoritmo visita los nodos en orden de su <b>distancia</b> al inicial" (si A entra a la cola antes que B, dist(A) ≤ dist(B)). <b>Caso base:</b> el nodo inicial tiene distancia 0. <b>Paso inductivo:</b> los vecinos se agregan a la cola en orden de distancia, así que la propiedad se mantiene. Por eso BFS encuentra el camino más corto en grafos no ponderados.</li>
+  </ul>
+  <div class="box clave"><div class="bt">🔑 Complejidad: O(V + E)</div><p>Tanto DFS como BFS visitan, en el peor caso, <b>cada vértice una vez y cada arista una vez</b>. Por eso su complejidad es <b>O(V + E)</b> (V = nº de vértices, E = nº de aristas). Si el grafo es <b>disperso</b> (pocas aristas), se acerca a O(V); si es <b>denso</b> (E ≈ V²), se acerca a O(V²).</p></div>
+
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 7.1</div>
+  <p>Grafo con aristas: A–B, A–C, B–C, B–D, C–E. Partiendo de A, da un recorrido DFS y un recorrido BFS posibles.</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>Según tus diapositivas, con este grafo:</p>
+  <p><b>DFS(A)</b> → posible salida: <b>A C E B D</b> (baja a fondo por C antes de volver a los hermanos).</p>
+  <p><b>BFS(A)</b> → posible salida: <b>A C B E D</b> (primero todos los vecinos de A, luego el siguiente nivel).</p>
+  <p>Nota: el orden exacto entre vecinos puede variar según cómo el <code class="inl">unordered_set</code> almacene los vecinos, pero la <b>idea</b> (profundidad vs. niveles) es la que importa.</p>
+  </div></details></div>
+
+  <h3 id="dfsbfs-quiz" data-short="Quiz DFS/BFS">7.5 Autoevaluación · DFS y BFS</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> ¿Qué estructura auxiliar usa cada algoritmo?</p>
+    <ul class="opts">
+      <li data-correct="true">DFS usa pila; BFS usa cola.</li>
+      <li data-correct="false">DFS usa cola; BFS usa pila.</li>
+      <li data-correct="false">Ambos usan pila.</li>
+      <li data-correct="false">Ambos usan cola de prioridad.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> pila → profundidad (DFS); cola → niveles (BFS). Es lo único que cambia en el código.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> ¿Cuál de los dos garantiza el camino más corto en un grafo <b>no ponderado</b>?</p>
+    <ul class="opts">
+      <li data-correct="false">DFS.</li>
+      <li data-correct="true">BFS.</li>
+      <li data-correct="false">Ninguno.</li>
+      <li data-correct="false">Ambos por igual.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> BFS explora por niveles de distancia creciente, así que el primer momento en que alcanza un nodo es por el camino más corto (en aristas).</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> La complejidad temporal de DFS y BFS es:</p>
+    <ul class="opts">
+      <li data-correct="false">O(V²) siempre.</li>
+      <li data-correct="false">O(log V).</li>
+      <li data-correct="true">O(V + E).</li>
+      <li data-correct="false">O(1).</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> visitan cada vértice y cada arista una vez → O(V + E).</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="dfsbfs"> <span>He leído DFS y BFS.</span></div>
+</section>
+
+<!-- ====================== CAP 8 · DIJKSTRA Y KRUSKAL ====================== -->
+<section class="chapter" id="dijkstra">
+  <h2 data-num="8" data-short="Dijkstra y Kruskal">Capítulo 8 · Dijkstra y Kruskal</h2>
+  <p class="lead">Dos algoritmos <b>voraces</b> (greedy) sobre grafos <b>ponderados</b>. Dijkstra encuentra el <b>camino más corto</b> desde un nodo a todos los demás. Kruskal encuentra el <b>árbol de expansión mínima</b> (conectar todo con el menor costo total).</p>
+
+  <h3 id="dijkstra-alg" data-short="Algoritmo de Dijkstra">8.1 Dijkstra — Camino más corto</h3>
+  <div class="box def"><div class="bt">📐 Dijkstra</div><p>Calcula el camino de <b>menor costo</b> desde un nodo origen a <b>todos</b> los demás, en un grafo dirigido o no dirigido y ponderado con <b>pesos no negativos</b>.</p></div>
+  <p>Es un algoritmo <b>voraz</b>: en cada paso toma la decisión <b>localmente óptima</b> (visitar el nodo no visitado con menor distancia acumulada), confiando en llegar al óptimo global.</p>
+  <h4>Preliminares</h4>
+  <ul>
+    <li>La distancia del origen <b>a sí mismo es 0</b>.</li>
+    <li>La distancia del origen a <b>todos los demás</b> se inicializa en <b>infinito</b> (∞).</li>
+    <li><b>Complejidad:</b> O((V + E) · log V) usando cola de prioridad.</li>
+  </ul>
+  <h4>Pasos del algoritmo</h4>
+  <ol>
+    <li>Elegir el nodo origen <code class="inl">u</code> y marcarlo como no visitado.</li>
+    <li>Inicializar las distancias (origen = 0, resto = ∞).</li>
+    <li>Mientras existan nodos no visitados:
+      <ol type="a">
+        <li>Seleccionar el nodo <code class="inl">v</code> <b>no visitado con la distancia mínima</b>.</li>
+        <li>Marcar <code class="inl">v</code> como visitado.</li>
+        <li>Para cada vecino <code class="inl">vi</code>, <b>relajar</b> la distancia con la fórmula:</li>
+      </ol>
+    </li>
+  </ol>
+  <div class="box clave"><div class="bt">🔑 La fórmula de relajación (corazón de Dijkstra)</div><p style="text-align:center;font-size:18px"><code class="inl">d(vi) = MIN( d(v) + peso(v, vi) , d(vi) )</code></p><p>En palabras: "¿llegar a <code class="inl">vi</code> pasando por <code class="inl">v</code> es más barato que el mejor camino que conocía hasta ahora? Si sí, actualizo".</p></div>
+  <h4>Ejemplo guiado (el de tus diapositivas)</h4>
+  <p>Grafo con origen A. Tras ejecutar Dijkstra, estas son las distancias mínimas finales desde A:</p>
+  <div class="tw"><table>
+    <tr><th>Nodo</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+    <tr><th>Dist. mín. desde A</th><td>0</td><td>22</td><td>4</td><td>7</td><td>8</td><td>11</td><td>9</td><td>17</td><td>11</td></tr>
+  </table></div>
+  <p>La idea visual del proceso: empiezas con A=0 y todo lo demás ∞. Visitas siempre el no-visitado más barato (primero C con 4, luego D con 7, luego E con 8…), y cada vez relajas a sus vecinos. Cuando un camino nuevo es más corto, lo actualizas (ej. d(E) baja de 24 a 8 al llegar por D).</p>
+  <script type="text/x-cpp" data-title="Dijkstra — implementación en C++">
+template <typename T>
+struct Grafo {
+    unordered_map<T, unordered_map<T, int>> g_map;  // nodo -> (vecino -> peso)
+    void nueva_arista(T v1, T v2, int peso);
+    void dijkstra(T u);
+};
+
+template <typename T>
+void Grafo<T>::nueva_arista(T v1, T v2, int peso) {
+    g_map[v1][v2] = peso;     // grafo no dirigido: se guarda en ambos sentidos
+    g_map[v2][v1] = peso;
+}
+
+template <typename T>
+void Grafo<T>::dijkstra(T u) {
+    unordered_map<T, int> distancias;
+    for (const auto& e : g_map)               // 1) inicializar todas en infinito
+        distancias[e.first] = INT_MAX;
+    distancias[u] = 0;                         //    salvo el origen, en 0
+
+    priority_queue<pair<int, T>> no_visitados; // cola de prioridad (saca el menor)
+    no_visitados.push({0, u});
+
+    while (!no_visitados.empty()) {
+        T v = no_visitados.top().second;
+        no_visitados.pop();
+        for (const auto& vi : g_map[v]) {      // 2) relajar cada vecino
+            if (distancias[vi.first] > distancias[v] + vi.second) {
+                distancias[vi.first] = distancias[v] + vi.second;        // mejora
+                no_visitados.push({-distancias[vi.first], vi.first});    // (peso negativo: truco)
+            }
+        }
+    }
+}
+  </script>
+  <div class="box ojo"><div class="bt">👁️ El truco del peso negativo</div><p>La <code class="inl">priority_queue</code> de C++ saca por defecto el valor <b>mayor</b>. Como queremos sacar la <b>menor distancia</b>, se insertan las distancias en <b>negativo</b> (<code class="inl">-distancias[...]</code>); así el "mayor negativo" corresponde a la "menor distancia real". Es un truco habitual.</p></div>
+
+  <h3 id="expansion" data-short="Árboles de expansión">8.2 Árboles de expansión (y mínima)</h3>
+  <div class="box def"><div class="bt">📐 Definición</div><p>Dado un grafo <b>conexo y no dirigido</b>, un <b>árbol de expansión</b> contiene <b>todos los vértices</b> y algunas aristas, de modo que hay <b>un camino entre cada par de vértices</b> y <b>sin ciclos</b> (sin bucles).</p></div>
+  <p>Un grafo puede tener muchos árboles de expansión. El <b>Árbol de Expansión Mínima</b> (MST, <i>Minimum Spanning Tree</i>) es el que tiene la <b>suma de pesos más pequeña</b>: conecta todo al menor costo total. Aplicaciones: tender cable/tuberías/red conectando todos los puntos con el mínimo material.</p>
+
+  <h3 id="kruskal" data-short="Algoritmo de Kruskal">8.3 Kruskal — Árbol de Expansión Mínima</h3>
+  <div class="box def"><div class="bt">📐 Kruskal</div><p>Construye el MST tomando las aristas <b>de menor a mayor peso</b>, añadiendo cada una <b>solo si no forma un ciclo</b>. Usa una estructura de <b>conjuntos disjuntos</b> (Union-Find) para detectar ciclos.</p></div>
+  <h4>Union-Find (unión por conjuntos)</h4>
+  <ul>
+    <li>Al inicio, <b>cada nodo es su propio conjunto</b>, representado por sí mismo (su "padre" es él mismo): SA={A}, SB={B}…</li>
+    <li>Dos nodos están en el <b>mismo conjunto</b> si tienen el <b>mismo representante</b> (ancestro). Unir dos nodos del mismo conjunto crearía un <b>ciclo</b> → no se hace.</li>
+    <li>Para unir dos conjuntos disjuntos, el conjunto con <b>menos</b> elementos pasa a ser representado por el de <b>más</b> elementos (unión por cardinal/tamaño).</li>
+  </ul>
+  <h4>Pasos de Kruskal</h4>
+  <ol>
+    <li>Inicializar un conjunto MST vacío (guardará las aristas elegidas).</li>
+    <li><b>Ordenar las aristas por peso</b>, de menor a mayor.</li>
+    <li>Inicializar el padre de cada nodo (él mismo) y el cardinal de cada conjunto.</li>
+    <li>Para cada arista <code class="inl">e</code> (en orden):
+      <ol type="a">
+        <li>Si sus dos nodos <b>no forman ciclo</b> (representantes distintos): añadir la arista al MST y <b>unir</b> los conjuntos.</li>
+      </ol>
+    </li>
+  </ol>
+  <script type="text/x-cpp" data-title="Kruskal — encontrar el ancestro (representante)">
+template <typename T>
+T Grafo<T>::ancestro(T v) {
+    // si un nodo es su propio padre, es el representante del conjunto
+    if (v == padre[v])
+        return v;
+    else
+        return ancestro(padre[v]);   // si no, sube recursivamente hasta el representante
+}
+  </script>
+  <script type="text/x-cpp" data-title="Kruskal — algoritmo principal">
+template <typename T>
+void Grafo<T>::kruskal() {
+    vector<arista<T>> MST;
+    unordered_map<T, int> cardinal;
+
+    sort(aristas.begin(), aristas.end());   // (2) ordenar aristas por peso
+    for (const auto& e : aristas) {
+        T a1 = ancestro(e.v1);
+        T a2 = ancestro(e.v2);
+        if (a1 != a2) {                      // (4a) si NO forman ciclo...
+            MST.emplace_back(e);             //      añade la arista al MST
+            // unión por tamaño:
+            if (cardinal[a1] < cardinal[a2]) swap(a1, a2);
+            padres[a2] = a1;                 // el menor cuelga del mayor
+            if (cardinal[a1] == cardinal[a2]) cardinal[a1]++;
+        }
+    }
+}
+  </script>
+  <div class="box clave"><div class="bt">🔑 Cómo Kruskal evita ciclos</div><p>Antes de añadir una arista (u,v), compara <code class="inl">ancestro(u)</code> y <code class="inl">ancestro(v)</code>. Si son <b>iguales</b>, u y v ya están conectados → añadir la arista cerraría un ciclo → se descarta. Si son <b>distintos</b>, se añade y se fusionan los dos conjuntos. El MST termina cuando tiene V−1 aristas (V = nº de vértices).</p></div>
+  <div class="ej"><div class="ej-h">Ejercicio resuelto 8.1</div>
+  <p>Con aristas y pesos: A–B(5), A–C(7), B–C(9), B–E(15), B–F(6), C–D(8), C–E(7), D–E(5), E–F(8), E–G(9), F–G(11). ¿Qué aristas elige Kruskal para el MST?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>Ordenamos por peso y vamos añadiendo si no forman ciclo:</p>
+  <ol>
+    <li>A–B (5) ✓ &nbsp; <li>D–E (5) ✓ &nbsp; <li>B–F (6) ✓</li>
+    <li>A–C (7) ✓ &nbsp; <li>C–E (7) ✓</li>
+    <li>C–D (8) ✗ (C y D ya conectados → ciclo)</li>
+    <li>E–F (8) ✗ (ciclo) &nbsp; <li>B–C (9) ✗ (ciclo)</li>
+    <li>E–G (9) ✓</li>
+  </ol>
+  <p>MST final (peso total = 5+5+6+7+7+9 = <b>39</b>): <b>A–B(5), D–E(5), B–F(6), A–C(7), C–E(7), E–G(9)</b>. Son 6 aristas para 7 nodos (V−1 = 6 ✓), coincidiendo con la salida de tus diapositivas.</p>
+  </div></details></div>
+
+  <div class="box examen"><div class="bt">📝 Dijkstra vs. Kruskal (no los confundas)</div></div>
+  <div class="tw"><table>
+    <tr><th></th><th>Dijkstra</th><th>Kruskal</th></tr>
+    <tr><td>Objetivo</td><td>Camino más corto desde UN origen a todos.</td><td>Árbol de expansión mínima (conectar todo al mínimo costo).</td></tr>
+    <tr><td>Resultado</td><td>Distancias mínimas a cada nodo.</td><td>Conjunto de aristas (el MST).</td></tr>
+    <tr><td>Estructura clave</td><td>Cola de prioridad.</td><td>Union-Find + ordenar aristas.</td></tr>
+    <tr><td>Tipo</td><td>Voraz</td><td>Voraz</td></tr>
+    <tr><td>Complejidad</td><td>O((V+E) log V)</td><td>O(E log E) por el ordenamiento.</td></tr>
+  </table></div>
+
+  <h3 id="dijkstra-quiz" data-short="Quiz Dijkstra/Kruskal">8.4 Autoevaluación · Dijkstra y Kruskal</h3>
+  <div class="quiz">
+    <p class="q"><span class="qn">P1.</span> ¿Qué calcula Dijkstra?</p>
+    <ul class="opts">
+      <li data-correct="true">El camino de menor costo desde un origen a todos los demás nodos (pesos no negativos).</li>
+      <li data-correct="false">El árbol de expansión mínima.</li>
+      <li data-correct="false">Todos los ciclos del grafo.</li>
+      <li data-correct="false">El recorrido por niveles.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> Dijkstra = camino más corto desde un origen, en grafos ponderados con pesos ≥ 0.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P2.</span> En Kruskal, ¿cómo se decide NO añadir una arista?</p>
+    <ul class="opts">
+      <li data-correct="false">Si su peso es par.</li>
+      <li data-correct="true">Si sus dos nodos tienen el mismo ancestro (ya están en el mismo conjunto → formaría ciclo).</li>
+      <li data-correct="false">Si conecta dos componentes distintas.</li>
+      <li data-correct="false">Si es la arista de mayor peso.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> mismo representante = ya conectados = añadirla cerraría un ciclo, así que se descarta.</div>
+  </div>
+  <div class="quiz">
+    <p class="q"><span class="qn">P3.</span> ¿Por qué se insertan distancias negativas en la <code class="inl">priority_queue</code> de Dijkstra?</p>
+    <ul class="opts">
+      <li data-correct="true">Porque la cola de prioridad saca el mayor por defecto; con signo negativo, el "mayor" equivale a la menor distancia real.</li>
+      <li data-correct="false">Para ahorrar memoria.</li>
+      <li data-correct="false">Porque los pesos del grafo son negativos.</li>
+      <li data-correct="false">Es un error del código.</li>
+    </ul>
+    <div class="explain"><b>Correcto:</b> es un truco para simular una cola de prioridad de mínimos usando la de máximos de C++.</div>
+  </div>
+
+  <div class="readchk"><input type="checkbox" data-k="dijkstra"> <span>He leído Dijkstra y Kruskal.</span></div>
+</section>
+<!-- ====================== SIMULACRO ====================== -->
+<section class="chapter" id="examen">
+  <h2 data-num="★" data-short="Simulacro de examen">Simulacro de Examen Final</h2>
+  <p class="lead">Mezcla preguntas de todos los temas, como un examen real. Responde mentalmente o en papel, luego comprueba. Hay preguntas de opción múltiple (clic) y preguntas de desarrollo (con solución desplegable).</p>
+
+  <div class="box examen"><div class="bt">📝 Parte 1 · Opción múltiple</div></div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">1.</span> ¿Qué patrón garantiza una única instancia y por qué privatiza el constructor?</p>
+    <ul class="opts">
+      <li data-correct="true">Singleton; privatiza el constructor para impedir crear instancias desde fuera.</li>
+      <li data-correct="false">Builder; para construir paso a paso.</li>
+      <li data-correct="false">Adapter; para traducir interfaces.</li>
+      <li data-correct="false">Observer; para notificar cambios.</li>
+    </ul>
+    <div class="explain"><b>Singleton.</b> Constructor privado + instancia estática + <code class="inl">getInstance()</code>.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">2.</span> Clasifica correctamente: Composite, Observer, Builder.</p>
+    <ul class="opts">
+      <li data-correct="true">Estructura, Comportamiento, Creación.</li>
+      <li data-correct="false">Creación, Estructura, Comportamiento.</li>
+      <li data-correct="false">Comportamiento, Creación, Estructura.</li>
+      <li data-correct="false">Estructura, Creación, Comportamiento.</li>
+    </ul>
+    <div class="explain"><b>Composite</b>=Estructura, <b>Observer</b>=Comportamiento, <b>Builder</b>=Creación.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">3.</span> Recorrido InOrder del BST construido insertando 50, 30, 70, 20, 40:</p>
+    <ul class="opts">
+      <li data-correct="false">50, 30, 70, 20, 40</li>
+      <li data-correct="true">20, 30, 40, 50, 70</li>
+      <li data-correct="false">50, 30, 20, 40, 70</li>
+      <li data-correct="false">20, 40, 30, 70, 50</li>
+    </ul>
+    <div class="explain"><b>20, 30, 40, 50, 70.</b> InOrder de un BST siempre da orden ascendente.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">4.</span> Quieres el recorrido de un grafo por niveles para hallar el camino más corto (no ponderado). Usas:</p>
+    <ul class="opts">
+      <li data-correct="false">DFS con pila.</li>
+      <li data-correct="true">BFS con cola.</li>
+      <li data-correct="false">Kruskal.</li>
+      <li data-correct="false">PostOrder.</li>
+    </ul>
+    <div class="explain"><b>BFS.</b> Explora por niveles de distancia creciente → primer alcance = camino más corto en aristas.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">5.</span> En la pila dinámica, ¿cuál es la complejidad de <code class="inl">push</code>?</p>
+    <ul class="opts">
+      <li data-correct="true">O(1): inserta al inicio sin recorrer nada.</li>
+      <li data-correct="false">O(n): hay que recorrer toda la pila.</li>
+      <li data-correct="false">O(log n).</li>
+      <li data-correct="false">O(n²).</li>
+    </ul>
+    <div class="explain"><b>O(1).</b> El nuevo nodo apunta al antiguo tope y pasa a ser el tope; no se recorre la estructura.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">6.</span> ¿Cuál de estos pares es correcto?</p>
+    <ul class="opts">
+      <li data-correct="false">Pila → FIFO; Cola → LIFO.</li>
+      <li data-correct="true">Pila → LIFO; Cola → FIFO.</li>
+      <li data-correct="false">Ambas → LIFO.</li>
+      <li data-correct="false">Ambas → FIFO.</li>
+    </ul>
+    <div class="explain"><b>Pila = LIFO</b> (último en entrar, primero en salir); <b>Cola = FIFO</b> (primero en entrar, primero en salir).</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">7.</span> La complejidad de Dijkstra (con cola de prioridad) es:</p>
+    <ul class="opts">
+      <li data-correct="false">O(V + E).</li>
+      <li data-correct="true">O((V + E) log V).</li>
+      <li data-correct="false">O(V²) siempre.</li>
+      <li data-correct="false">O(1).</li>
+    </ul>
+    <div class="explain"><b>O((V+E) log V).</b> El factor log V viene de la cola de prioridad.</div>
+  </div>
+
+  <div class="quiz">
+    <p class="q"><span class="qn">8.</span> Un objeto que añade un encabezado a un informe envolviéndolo, manteniendo la interfaz <code class="inl">generar()</code>, es un:</p>
+    <ul class="opts">
+      <li data-correct="false">Proxy.</li>
+      <li data-correct="true">Decorator.</li>
+      <li data-correct="false">Adapter.</li>
+      <li data-correct="false">Composite.</li>
+    </ul>
+    <div class="explain"><b>Decorator.</b> Añade funcionalidad (encabezado) sin cambiar la interfaz, delegando luego en el objeto envuelto.</div>
+  </div>
+
+  <div class="box examen"><div class="bt">📝 Parte 2 · Desarrollo (con solución)</div></div>
+
+  <div class="ej"><div class="ej-h">Pregunta de desarrollo 1</div>
+  <p>Explica qué imprime este código y por qué. Relaciónalo con un concepto de POO.</p>
+  <script type="text/x-cpp" data-title="¿Qué imprime?">
+class Figura { public: virtual void dibujar() { cout << "figura" << endl; } };
+class Circulo : public Figura { public: void dibujar() override { cout << "circulo" << endl; } };
+int main() {
+    Figura* f = new Circulo();
+    f->dibujar();
+}
+  </script>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>Imprime <b><code class="inl">circulo</code></b>. Aunque el puntero <code class="inl">f</code> es de tipo <code class="inl">Figura*</code>, el objeto real es un <code class="inl">Circulo</code>. Como <code class="inl">dibujar()</code> es <code class="inl">virtual</code>, C++ usa <b>polimorfismo</b> y ejecuta la versión de la clase real (Circulo). Sin <code class="inl">virtual</code>, imprimiría "figura".</p>
+  </div></details></div>
+
+  <div class="ej"><div class="ej-h">Pregunta de desarrollo 2</div>
+  <p>Implementa de memoria el método <code class="inl">push</code> de una pila dinámica (con nodos), y explica su complejidad.</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <script type="text/x-cpp" data-title="Solución">
+template<typename T>
+void Pila<T>::push(T e) {
+    Nodo<T>* nuevo = new Nodo<T>(e, nodo_top); // next = antiguo tope
+    nodo_top = nuevo;                          // el nuevo es el tope
+    size_pila++;
+}
+  </script>
+  <p>Complejidad <b>O(1)</b>: solo se crea un nodo y se reajusta el puntero del tope; no se recorre la estructura.</p>
+  </div></details></div>
+
+  <div class="ej"><div class="ej-h">Pregunta de desarrollo 3</div>
+  <p>Dado el grafo con aristas A–B(5), A–C(7), B–F(6), C–E(7), D–E(5), E–G(9) (y otras más caras), ejecuta Kruskal mentalmente: ¿cuál es el peso total del MST y cuántas aristas tiene si hay 7 nodos?</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <p>Un MST de 7 nodos tiene siempre <b>V−1 = 6 aristas</b>. Tomando las más baratas que no formen ciclo: A–B(5), D–E(5), B–F(6), A–C(7), C–E(7), E–G(9). Peso total = 5+5+6+7+7+9 = <b>39</b>.</p>
+  </div></details></div>
+
+  <div class="ej"><div class="ej-h">Pregunta de desarrollo 4</div>
+  <p>Define con tus palabras la diferencia entre Adapter, Decorator y Proxy (los tres "envuelven" un objeto).</p>
+  <details class="sol"><summary>Mostrar solución</summary><div class="sol-body">
+  <ul>
+    <li><b>Adapter:</b> <i>traduce</i> la interfaz de un objeto a otra que el cliente espera. Resuelve incompatibilidad.</li>
+    <li><b>Decorator:</b> <i>añade</i> funcionalidad nueva manteniendo la misma interfaz. Resuelve extensión dinámica.</li>
+    <li><b>Proxy:</b> <i>controla el acceso</i> al objeto (permisos, caché, auditoría) con la misma interfaz. Resuelve control de acceso.</li>
+  </ul>
+  </div></details></div>
+
+  <div class="box clave"><div class="bt">🔑 Checklist final antes del examen</div>
+  <p>Asegúrate de poder, sin mirar: (1) decir la categoría de cada uno de los 10 patrones; (2) escribir Singleton y Builder; (3) implementar push/pop de pila y cola; (4) hacer los 3 recorridos de un BST e indicar para qué sirve cada uno; (5) decir qué estructura usa DFS y BFS y su complejidad O(V+E); (6) explicar la fórmula de relajación de Dijkstra y cómo Kruskal evita ciclos con Union-Find.</p></div>
+
+  <div class="readchk"><input type="checkbox" data-k="examen"> <span>He completado el simulacro de examen.</span></div>
+</section>
+  </main>
+</div>
+<button class="backtop" id="backtop" aria-label="Arriba">↑</button>
+
+<script>
+/* ============ Resaltador C++ (offline, sin dependencias) ============ */
+(function(){
+  const KW = new Set("alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq override private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq".split(/\s+/));
+  const TY = new Set("string vector stack queue map set unordered_map unordered_set priority_queue pair list deque array shared_ptr unique_ptr make_shared make_unique size_t T U Nodo Node BST Grafo cout cin endl std runtime_error".split(/\s+/));
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function hi(src){
+    let out="",i=0,n=src.length;
+    const isIdStart=c=>/[A-Za-z_]/.test(c), isId=c=>/[A-Za-z0-9_]/.test(c), isDig=c=>/[0-9]/.test(c);
+    while(i<n){
+      let c=src[i];
+      // comentario linea
+      if(c==='/'&&src[i+1]==='/'){let j=i;while(i<n&&src[i]!=='\n')i++;out+='<span class="tok-com">'+esc(src.slice(j,i))+'</span>';continue;}
+      // comentario bloque
+      if(c==='/'&&src[i+1]==='*'){let j=i;i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/'))i++;i=Math.min(n,i+2);out+='<span class="tok-com">'+esc(src.slice(j,i))+'</span>';continue;}
+      // preprocesador
+      if(c==='#'){let j=i;while(i<n&&src[i]!=='\n')i++;out+='<span class="tok-pre">'+esc(src.slice(j,i))+'</span>';continue;}
+      // string
+      if(c==='"'){let j=i;i++;while(i<n&&src[i]!=='"'){if(src[i]==='\\')i++;i++;}i=Math.min(n,i+1);out+='<span class="tok-str">'+esc(src.slice(j,i))+'</span>';continue;}
+      // char
+      if(c==="'"){let j=i;i++;while(i<n&&src[i]!=="'"){if(src[i]==='\\')i++;i++;}i=Math.min(n,i+1);out+='<span class="tok-str">'+esc(src.slice(j,i))+'</span>';continue;}
+      // numero
+      if(isDig(c)){let j=i;while(i<n&&/[0-9a-fA-FxX.]/.test(src[i]))i++;out+='<span class="tok-num">'+esc(src.slice(j,i))+'</span>';continue;}
+      // identificador
+      if(isIdStart(c)){let j=i;while(i<n&&isId(src[i]))i++;let w=src.slice(j,i);
+        let k=i;while(k<n&&/\s/.test(src[k]))k++;
+        if(KW.has(w))out+='<span class="tok-kw">'+w+'</span>';
+        else if(TY.has(w))out+='<span class="tok-type">'+w+'</span>';
+        else if(src[k]==='(')out+='<span class="tok-fn">'+w+'</span>';
+        else out+=esc(w);
+        continue;}
+      out+=esc(c);i++;
+    }
+    return out;
+  }
+  window.__renderCode=function(){
+    document.querySelectorAll('script[type="text/x-cpp"]').forEach(s=>{
+      let code=s.textContent.replace(/^\n/,'').replace(/\s+$/,'');
+      // quitar indentación común
+      let lines=code.split('\n');
+      let min=Infinity;lines.forEach(l=>{if(l.trim()){let m=l.match(/^\s*/)[0].length;if(m<min)min=m;}});
+      if(min!==Infinity&&min>0)lines=lines.map(l=>l.slice(min));
+      code=lines.join('\n');
+      const fig=document.createElement('figure');fig.className='code-block';
+      const title=s.getAttribute('data-title')||'C++';
+      fig.innerHTML='<figcaption>'+title.replace(/</g,'&lt;')+'</figcaption><pre><code>'+hi(code)+'</code></pre>';
+      s.parentNode.replaceChild(fig,s);
+    });
+  };
+})();
+
+/* ============ Quizzes ============ */
+function initQuiz(){
+  document.querySelectorAll('.quiz ul.opts').forEach(ul=>{
+    const exp=ul.parentNode.querySelector('.explain');
+    ul.querySelectorAll('li').forEach(li=>{
+      li.addEventListener('click',()=>{
+        if(ul.classList.contains('done'))return;
+        ul.classList.add('done');
+        ul.querySelectorAll('li').forEach(o=>{
+          o.classList.add('lock');
+          if(o.dataset.correct==='true'){o.classList.add('correct');o.querySelector('.mk')?.remove();o.insertAdjacentHTML('beforeend','<span class="mk">✓</span>');}
+        });
+        if(li.dataset.correct!=='true'){li.classList.add('wrong');li.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');}
+        if(exp)exp.classList.add('show');
+      });
+    });
+  });
+}
+
+/* ============ Navegación dinámica + scrollspy ============ */
+function buildNav(){
+  const nav=document.getElementById('nav');
+  const chapters=document.querySelectorAll('section.chapter');
+  let html='';
+  chapters.forEach(ch=>{
+    const h2=ch.querySelector('h2');if(!h2)return;
+    const num=h2.getAttribute('data-num')||'';
+    html+='<a class="h2" href="#'+ch.id+'">'+(num?'<span class="sb-num">'+num+'</span>':'')+h2.getAttribute('data-short')||h2.textContent;
+    html+='</a>';
+    ch.querySelectorAll('h3[id]').forEach(h3=>{
+      html+='<a class="h3" href="#'+h3.id+'">'+(h3.getAttribute('data-short')||h3.textContent)+'</a>';
+    });
+  });
+  nav.innerHTML=html;
+}
+function fixNav(){ // rebuild properly (the ternary above is risky)
+  const nav=document.getElementById('nav');let html='';
+  document.querySelectorAll('section.chapter').forEach(ch=>{
+    const h2=ch.querySelector('h2');if(!h2)return;
+    const num=h2.getAttribute('data-num')||'';
+    const short=h2.getAttribute('data-short')||h2.textContent;
+    html+='<a class="h2" href="#'+ch.id+'">'+(num?'<span class="sb-num">'+num+'</span> ':'')+short+'</a>';
+    ch.querySelectorAll('h3[id]').forEach(h3=>{
+      const s=h3.getAttribute('data-short')||h3.textContent;
+      html+='<a class="h3" href="#'+h3.id+'">'+s+'</a>';
+    });
+  });
+  nav.innerHTML=html;
+}
+
+let spyTargets=[];
+function setupSpy(){
+  spyTargets=[...document.querySelectorAll('section.chapter, h3[id]')];
+  const links=[...document.querySelectorAll('#nav a')];
+  const byHash={};links.forEach(a=>byHash[a.getAttribute('href')]=a);
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.remove('active'));
+        const id=e.target.id;const a=byHash['#'+id];if(a)a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -80% 0px',threshold:0});
+  spyTargets.forEach(t=>obs.observe(t));
+}
+
+/* ============ Progreso de lectura ============ */
+function setupProgress(){
+  let store={};try{store=JSON.parse(localStorage.getItem('prog3')||'{}');}catch(e){}
+  const chks=document.querySelectorAll('.readchk input');
+  function update(){
+    let done=0;chks.forEach(c=>{if(c.checked)done++;});
+    const pct=chks.length?Math.round(done/chks.length*100):0;
+    document.querySelector('#progressBar>span').style.width=pct+'%';
+    document.getElementById('progressTxt').textContent=pct+'% leído ('+done+'/'+chks.length+' capítulos)';
+  }
+  chks.forEach(c=>{
+    const k=c.dataset.k;
+    if(store[k])c.checked=true;
+    c.addEventListener('change',()=>{store[k]=c.checked;try{localStorage.setItem('prog3',JSON.stringify(store));}catch(e){}update();});
+  });
+  update();
+}
+
+/* ============ UI ============ */
+document.addEventListener('DOMContentLoaded',()=>{
+  window.__renderCode();
+  fixNav();
+  initQuiz();
+  setupSpy();
+  setupProgress();
+  const sb=document.getElementById('sidebar'),btn=document.getElementById('menuBtn');
+  btn.addEventListener('click',()=>sb.classList.toggle('open'));
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=1000)sb.classList.remove('open');}));
+  const bt=document.getElementById('backtop');
+  window.addEventListener('scroll',()=>{bt.classList.toggle('show',window.scrollY>600);});
+  bt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+});
+</script>
+</body>
+</html>
